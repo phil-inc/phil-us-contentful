@@ -17,6 +17,7 @@ Shared `Layout` (site navbar + footer).
 ## Data
 `_data.ts` holds the content arrays: `VALUES`, `STATS`, `TRUSTPILOT_STAT` (score from `constants/trustpilot`),
 `TEAM`, `STORY`, `PILLARS`, `TESTIMONIALS`, `LIFE_TILES`. Investor logos and hero orbits are defined in `index.tsx`.
+The page query `CompanyLeadershipPhotos` reads the team portraits from the Contentful "Leadership" page; a member with no match shows an empty circle.
 
 ## Sections
 1. **Hero** — eyebrow "About PHIL", H1, lead, "Book Demo" → `/demo/`. Animated ring graphic (orbiting dots, ripples, breathing discs). "We Believe In" row of 4 values with hover state (bar fills up to the hovered value, number scales).
@@ -47,7 +48,7 @@ Design breakpoints: ≥1000px two-column What We Do grid and 3-up cards; ≤899p
 | What changed | Design value | Implementation value | Why |
 |---|---|---|---|
 | Design variants | Prop toggles for hero, outcomes, What We Do and testimonial layouts | Default variant of each only | The defaults are the design as shipped |
-| Team portraits | Photo per team member | Empty white circle | The portraits in the export are damaged and do not decode; real photos need adding |
+| Team portraits | Photo per team member from the export | Photo from the Contentful "Leadership" page (the one serving `/leadership/`), matched to `TEAM` by `heading` | The portraits in the export are damaged and do not decode; this keeps both pages on the same photos |
 | Life at PHIL photos | 6 photos rotating through 5 tiles | Tiles show the design's fallback colour; no rotation | The photos in the export are damaged and do not decode |
 | Eniac Ventures logo | SVG from the export | `static/img/investors/Eniac.png` | The exported SVG is damaged |
 | Warburg Pincus logo | SVG from the export | Omitted | The exported SVG is damaged and the repo has no copy |

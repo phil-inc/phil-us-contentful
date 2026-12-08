@@ -1,5 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
+import { graphql } from "gatsby";
 import type { HeadFC } from "gatsby";
+import { GatsbyImage, type IGatsbyImageData } from "gatsby-plugin-image";
 import { SeoMeta } from "components/common/Seo/SeoMeta";
 import { JsonLd } from "components/common/Seo/JsonLd";
 import TrustpilotWidget from "components/common/TrustpilotWidget/TrustPilotWidget";
@@ -252,9 +254,28 @@ const OutcomesSection = () => (
 
 // ─── Leadership ───────────────────────────────────────────────────────────────
 
-const TeamCard = ({ name, role, clone }: { name: string; role: string[]; clone?: "first" | "rest" }) => (
+// Portraits come from the Contentful "Leadership" page that serves /leadership/, matched to TEAM by name.
+type LeadershipPhotosData = {
+  contentfulPage: {
+    sections: { references?: { heading?: string; media?: { media?: { gatsbyImageData: IGatsbyImageData } } }[] }[];
+  } | null;
+};
+
+const TeamCard = ({
+  name,
+  role,
+  photo,
+  clone,
+}: {
+  name: string;
+  role: string[];
+  photo?: IGatsbyImageData;
+  clone?: "first" | "rest";
+}) => (
   <div className={classes.member} aria-hidden={clone ? true : undefined} data-clone={clone === "first" ? "true" : undefined}>
-    <div className={classes.memberPhoto} />
+    <div className={classes.memberPhoto}>
+      {photo && <GatsbyImage image={photo} alt={clone ? "" : name} className={classes.memberImage} />}
+    </div>
     <div>
       <div className={classes.memberName}>{name}</div>
       <div className={classes.memberRole}>
@@ -269,7 +290,7 @@ const TeamCard = ({ name, role, clone }: { name: string; role: string[]; clone?:
   </div>
 );
 
-const LeadershipSection = () => {
+const LeadershipSection = ({ photos }: { photos: Record<string, IGatsbyImageData> }) => {
   const trackRef = useRef<HTMLDivElement>(null);
   const pauseUntil = useRef(0);
   const pos = useRef(0);
@@ -321,10 +342,16 @@ const LeadershipSection = () => {
           </button>
           <div ref={trackRef} className={classes.teamTrack}>
             {TEAM.map((m) => (
-              <TeamCard key={m.name} name={m.name} role={m.role} />
+              <TeamCard key={m.name} name={m.name} role={m.role} photo={photos[m.name]} />
             ))}
             {TEAM.map((m, i) => (
-              <TeamCard key={`clone-${m.name}`} name={m.name} role={m.role} clone={i === 0 ? "first" : "rest"} />
+              <TeamCard
+                key={`clone-${m.name}`}
+                name={m.name}
+                role={m.role}
+                photo={photos[m.name]}
+                clone={i === 0 ? "first" : "rest"}
+              />
             ))}
           </div>
           <button type="button" aria-label="Next team members" className={classes.teamArrow} onClick={() => page(1)}>
@@ -633,8 +660,15 @@ const ClosingCta = () => (
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
-const CompanyPage: React.FC = () => {
+const CompanyPage: React.FC<{ data: LeadershipPhotosData }> = ({ data }) => {
   const rootRef = useRef<HTMLDivElement>(null);
+  const photos: Record<string, IGatsbyImageData> = {};
+  data.contentfulPage?.sections.forEach((section) =>
+    section.references?.forEach((ref) => {
+      const image = ref.media?.media?.gatsbyImageData;
+      if (ref.heading && image) photos[ref.heading.trim()] = image;
+    }),
+  );
 
   // Fades each [data-reveal] block up as it enters the viewport, staggered across its siblings.
   useEffect(() => {
@@ -668,7 +702,7 @@ const CompanyPage: React.FC = () => {
         <div ref={rootRef} className={classes.page}>
           <HeroSection />
           <OutcomesSection />
-          <LeadershipSection />
+          <LeadershipSection photos={photos} />
           <WhatWeDoSection />
           <TestimonialsSection />
           <LifeSection />
@@ -681,6 +715,27 @@ const CompanyPage: React.FC = () => {
 };
 
 export default CompanyPage;
+
+export const query = graphql`
+  query CompanyLeadershipPhotos {
+    contentfulPage(title: { eq: "Leadership" }) {
+      sections {
+        ... on ContentfulReferencedSection {
+          references {
+            ... on ContentfulResource {
+              heading
+              media {
+                media {
+                  gatsbyImageData(width: 248, height: 248, layout: CONSTRAINED, placeholder: BLURRED)
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+`;
 
 const COMPANY_TITLE = "About PHIL | Simplifying Medication Access for All";
 const COMPANY_DESC =
