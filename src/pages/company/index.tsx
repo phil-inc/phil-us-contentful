@@ -29,6 +29,12 @@ import crosslinkLogo from "./assets/investor-crosslink.svg";
 import greatpointLogo from "./assets/investor-greatpoint.svg";
 import tarsadiaLogo from "./assets/investor-tarsadia.svg";
 import uncorkLogo from "./assets/investor-uncork.svg";
+import life1 from "./assets/life-1.jpg";
+import life2 from "./assets/life-2.jpg";
+import life3 from "./assets/life-3.jpg";
+import life4 from "./assets/life-4.jpg";
+import life5 from "./assets/life-5.jpg";
+import life6 from "./assets/life-6.jpg";
 
 const VIDEO_ID = "UUaMXEu4fII";
 
@@ -584,7 +590,34 @@ const TestimonialsSection = () => (
 
 // ─── Life at PHIL ─────────────────────────────────────────────────────────────
 
-const LifeSection = () => (
+/** Team photos for the Life at PHIL tiles; there is one more photo than photo tiles, so one is always waiting to rotate in. */
+const LIFE_PHOTOS = [life1, life2, life3, life4, life5, life6];
+const LIFE_PHOTO_TILE_COUNT = LIFE_TILES.filter((tile) => tile.kind === "photo").length;
+const LIFE_ROTATE_MS = 3200;
+
+const LifeSection = () => {
+  // shown[n] is the LIFE_PHOTOS index in the n-th photo tile; the photo not shown is the spare.
+  const [shown, setShown] = useState(() => Array.from({ length: LIFE_PHOTO_TILE_COUNT }, (_, i) => i));
+
+  useEffect(() => {
+    if (prefersReducedMotion()) return;
+    let tile = 0;
+    const id = window.setInterval(() => {
+      const target = tile;
+      setShown((current) => {
+        const spare = LIFE_PHOTOS.findIndex((_, i) => !current.includes(i));
+        const next = [...current];
+        next[target] = spare;
+        return next;
+      });
+      tile = (tile + 2) % LIFE_PHOTO_TILE_COUNT;
+    }, LIFE_ROTATE_MS);
+    return () => window.clearInterval(id);
+  }, []);
+
+  let photoTile = 0;
+
+  return (
   <section className={classes.life}>
     <div className={classes.lifeBg} aria-hidden="true" />
     <div className={`xl-container ${classes.lifeInner}`}>
@@ -593,13 +626,19 @@ const LifeSection = () => (
       </div>
       <div className={classes.lifeGrid}>
         <div data-reveal="true" className={classes.lifeTiles}>
-          {LIFE_TILES.map((tile, i) =>
-            tile.kind === "photo" ? (
-              <div key={i} className={classes.lifePhoto} />
-            ) : (
+          {LIFE_TILES.map((tile, i) => {
+            if (tile.kind === "photo") {
+              const photo = shown[photoTile++];
+              return (
+                <div key={i} className={classes.lifePhoto}>
+                  <img key={photo} src={LIFE_PHOTOS[photo]} alt="" loading="lazy" className={classes.lifePhotoImg} />
+                </div>
+              );
+            }
+            return (
               <div key={i} aria-hidden="true" className={classes.lifeDot} style={{ background: tile.color }} />
-            ),
-          )}
+            );
+          })}
         </div>
         <div data-reveal="true">
           <div className={classes.lifeWideEyebrow}>
@@ -618,7 +657,8 @@ const LifeSection = () => (
       </div>
     </div>
   </section>
-);
+  );
+};
 
 // ─── Investors ────────────────────────────────────────────────────────────────
 

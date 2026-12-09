@@ -542,7 +542,9 @@
 .lifeTiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(8px, 1vw, 14px); }
 .lifePhoto,
 .lifeDot { aspect-ratio: 1; border-radius: 50%; transition: transform 400ms var(--ease), box-shadow 400ms var(--ease); }
-.lifePhoto { background: #D3E6E4; box-shadow: 0 10px 28px rgba(0, 97, 94, 0.14); }
+.lifePhoto { background: #D3E6E4; overflow: hidden; box-shadow: 0 10px 28px rgba(0, 97, 94, 0.14); }
+.lifePhotoImg { display: block; width: 100%; height: 100%; object-fit: cover; animation: lifePhotoIn 900ms var(--ease) both; }
+@keyframes lifePhotoIn { from { opacity: 0; } to { opacity: 1; } }
 .lifePhoto:hover { transform: scale(1.05); box-shadow: 0 16px 36px rgba(0, 97, 94, 0.24); }
 .lifeDot:hover { transform: scale(1.05); }
 .lifeTitle { margin-bottom: 24px; }
@@ -647,5 +649,6 @@
   .ripple,
   .breathe,
   .dashH,
-  .dashV { animation: none; }
+  .dashV,
+  .lifePhotoImg { animation: none; }
 }
