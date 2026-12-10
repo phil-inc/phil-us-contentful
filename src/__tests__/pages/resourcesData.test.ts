@@ -33,3 +33,12 @@ describe("RESOURCES_DATA: Drug Channels and Fierce Pharma coverage (MRTG-1474)",
     expect(PRESS_DATA.filter((item) => item.url === url)).toHaveLength(1);
   });
 });
+
+describe("PRESS_DATA: pharmaphorum coverage (MRTG-1483)", () => {
+  const url = "https://pharmaphorum.com/sales-marketing/how-direct-patient-reshaping-pharmas-commercial-strategy";
+
+  it("lists the article once in each hub, credited to PharmaPhorum", () => {
+    expect(RESOURCES_DATA.filter((item) => item.url === url && item.type === "press")).toHaveLength(1);
+    expect(PRESS_DATA.filter((item) => item.url === url).map((item) => item.outlet)).toEqual(["PharmaPhorum"]);
+  });
+});
