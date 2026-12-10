@@ -34,6 +34,13 @@ export const TYPES = [
 
 export const RESOURCES_DATA: ResourceItem[] = [
   {
+    title: "How Direct-to-Patient is Reshaping Pharma’s Commercial Strategy",
+    topics: ["direct", "commercial"],
+    type: "press",
+    url: "https://pharmaphorum.com/sales-marketing/how-direct-patient-reshaping-pharmas-commercial-strategy",
+    buttonLabel: "Read",
+  },
+  {
     title: "The DTP Opportunity: Evolving Pharma’s DTP Strategy for Lasting Patient Engagement",
     topics: ["direct"],
     type: "press",

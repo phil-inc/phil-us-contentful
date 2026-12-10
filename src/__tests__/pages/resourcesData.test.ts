@@ -24,8 +24,9 @@ describe("RESOURCES_DATA: pharma DTP research report (MRTG-1461)", () => {
   });
 });
 
-describe("RESOURCES_DATA: Drug Channels and Fierce Pharma coverage (MRTG-1474)", () => {
+describe("RESOURCES_DATA: press coverage (MRTG-1474, MRTG-1483)", () => {
   it.each([
+    "https://pharmaphorum.com/sales-marketing/how-direct-patient-reshaping-pharmas-commercial-strategy",
     "https://www.drugchannels.net/2026/11/the-direct-to-patient-opportunity.html",
     "https://www.fiercepharma.com/marketing/direct-patient-pharma-programs-transform-drug-access-survey",
   ])("lists %s once in the resources hub as Press and once in the press library", (url) => {
