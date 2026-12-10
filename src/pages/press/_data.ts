@@ -13,6 +13,13 @@ export interface PressItem {
 // Dates come from each article page, except where a comment says otherwise.
 export const PRESS_DATA: PressItem[] = [
   {
+    title: "Where Direct-to-Patient Programs Best Fit",
+    outlet: "Pharmaceutical Commerce",
+    type: "Thought Leadership",
+    date: "2026-12-10",
+    url: "https://www.pharmaceuticalcommerce.com/view/trade-and-channel-2026-where-direct-to-patient-programs-fit-best",
+  },
+  {
     title: "How Direct-to-Patient is Reshaping Pharma’s Commercial Strategy",
     outlet: "PharmaPhorum",
     type: "Thought Leadership",

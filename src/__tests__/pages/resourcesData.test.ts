@@ -42,3 +42,12 @@ describe("PRESS_DATA: pharmaphorum coverage (MRTG-1483)", () => {
     expect(PRESS_DATA.filter((item) => item.url === url).map((item) => item.outlet)).toEqual(["PharmaPhorum"]);
   });
 });
+
+describe("PRESS_DATA: Pharmaceutical Commerce trade and channel coverage (MRTG-1485)", () => {
+  const url = "https://www.pharmaceuticalcommerce.com/view/trade-and-channel-2026-where-direct-to-patient-programs-fit-best";
+
+  it("lists the article once in each hub", () => {
+    expect(RESOURCES_DATA.filter((item) => item.url === url && item.type === "press")).toHaveLength(1);
+    expect(PRESS_DATA.filter((item) => item.url === url)).toHaveLength(1);
+  });
+});

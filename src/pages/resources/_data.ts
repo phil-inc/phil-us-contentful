@@ -34,6 +34,13 @@ export const TYPES = [
 
 export const RESOURCES_DATA: ResourceItem[] = [
   {
+    title: "Where Direct-to-Patient Programs Best Fit",
+    topics: ["direct", "access"],
+    type: "press",
+    url: "https://www.pharmaceuticalcommerce.com/view/trade-and-channel-2026-where-direct-to-patient-programs-fit-best",
+    buttonLabel: "Read",
+  },
+  {
     title: "How Direct-to-Patient is Reshaping Pharma’s Commercial Strategy",
     topics: ["direct", "commercial"],
     type: "press",
