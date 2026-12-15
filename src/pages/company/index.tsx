@@ -26,9 +26,11 @@ import * as classes from "./company.module.css";
 
 import heroMark from "./assets/hero-mark.png";
 import crosslinkLogo from "./assets/investor-crosslink.svg";
+import eniacLogo from "./assets/investor-eniac.svg";
 import greatpointLogo from "./assets/investor-greatpoint.svg";
 import tarsadiaLogo from "./assets/investor-tarsadia.svg";
 import uncorkLogo from "./assets/investor-uncork.svg";
+import warburgLogo from "./assets/investor-warburg-pincus.svg";
 import life1 from "./assets/life-1.jpg";
 import life2 from "./assets/life-2.jpg";
 import life3 from "./assets/life-3.jpg";
@@ -42,10 +44,11 @@ const VIDEO_ID = "UUaMXEu4fII";
 
 const INVESTORS = [
   { name: "Crosslink Capital", src: crosslinkLogo },
-  { name: "Eniac Ventures", src: "/img/investors/Eniac.png" },
+  { name: "Eniac Ventures", src: eniacLogo },
   { name: "GreatPoint Ventures", src: greatpointLogo },
   { name: "Tarsadia Investments", src: tarsadiaLogo },
   { name: "Uncork Capital", src: uncorkLogo },
+  { name: "Warburg Pincus", src: warburgLogo },
 ];
 
 /** Hero ring orbits: ring size (% of graphic), period (ms), direction, start angle, dot size and colour. */
