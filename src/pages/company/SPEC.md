@@ -49,7 +49,6 @@ Design breakpoints: ≥1000px two-column What We Do grid and 3-up cards; ≤899p
 |---|---|---|---|
 | Design variants | Prop toggles for hero, outcomes, What We Do and testimonial layouts | Default variant of each only | The defaults are the design as shipped |
 | Team portraits | Photo per team member from the export | Photo from the Contentful "Leadership" page (the one serving `/leadership/`), matched to `TEAM` by `heading` | The portraits in the export are damaged and do not decode; this keeps both pages on the same photos |
-| Life at PHIL photos | 6 photos rotating through 5 tiles | Tiles show the design's fallback colour; no rotation | The photos in the export are damaged and do not decode |
 | Eniac Ventures logo | SVG from the export | `static/img/investors/Eniac.png` | The exported SVG is damaged |
 | Warburg Pincus logo | SVG from the export | Omitted | The exported SVG is damaged and the repo has no copy |
 | Video poster | Poster image + play button | Not used | The design's default state already shows the playing iframe |

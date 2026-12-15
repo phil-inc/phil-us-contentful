@@ -29,6 +29,14 @@ import crosslinkLogo from "./assets/investor-crosslink.svg";
 import greatpointLogo from "./assets/investor-greatpoint.svg";
 import tarsadiaLogo from "./assets/investor-tarsadia.svg";
 import uncorkLogo from "./assets/investor-uncork.svg";
+import life1 from "./assets/life-1.jpg";
+import life2 from "./assets/life-2.jpg";
+import life3 from "./assets/life-3.jpg";
+import life4 from "./assets/life-4.jpg";
+import life5 from "./assets/life-5.jpg";
+import life6 from "./assets/life-6.jpg";
+
+const LIFE_PHOTOS = [life1, life2, life3, life4, life5, life6];
 
 const VIDEO_ID = "UUaMXEu4fII";
 
@@ -584,41 +592,81 @@ const TestimonialsSection = () => (
 
 // ─── Life at PHIL ─────────────────────────────────────────────────────────────
 
-const LifeSection = () => (
-  <section className={classes.life}>
-    <div className={classes.lifeBg} aria-hidden="true" />
-    <div className={`xl-container ${classes.lifeInner}`}>
-      <div className={classes.lifeNarrowEyebrow}>
-        <Eyebrow text="Careers" />
-      </div>
-      <div className={classes.lifeGrid}>
-        <div data-reveal="true" className={classes.lifeTiles}>
-          {LIFE_TILES.map((tile, i) =>
-            tile.kind === "photo" ? (
-              <div key={i} className={classes.lifePhoto} />
-            ) : (
-              <div key={i} aria-hidden="true" className={classes.lifeDot} style={{ background: tile.color }} />
-            ),
-          )}
+/** Swaps the unshown photo into one tile every 3.2s, in the design's tile order. */
+const useLifeSlots = (tiles: number) => {
+  const [slots, setSlots] = useState(() => Array.from({ length: tiles }, (_, i) => i));
+
+  useEffect(() => {
+    if (prefersReducedMotion()) return;
+    const order = [0, 3, 1, 4, 2];
+    let tick = 0;
+    const id = window.setInterval(() => {
+      setSlots((prev) => {
+        const free = LIFE_PHOTOS.findIndex((_, p) => !prev.includes(p));
+        if (free < 0) return prev;
+        const next = [...prev];
+        next[order[tick++ % order.length]] = free;
+        return next;
+      });
+    }, 3200);
+    return () => window.clearInterval(id);
+  }, []);
+
+  return slots;
+};
+
+const LifeSection = () => {
+  const slots = useLifeSlots(LIFE_TILES.filter((t) => t.kind === "photo").length);
+  let photoTile = 0;
+  return (
+    <section className={classes.life}>
+      <div className={classes.lifeBg} aria-hidden="true" />
+      <div className={`xl-container ${classes.lifeInner}`}>
+        <div className={classes.lifeNarrowEyebrow}>
+          <Eyebrow text="Careers" />
         </div>
-        <div data-reveal="true">
-          <div className={classes.lifeWideEyebrow}>
-            <Eyebrow text="Careers" />
+        <div className={classes.lifeGrid}>
+          <div data-reveal="true" className={classes.lifeTiles}>
+            {LIFE_TILES.map((tile, i) => {
+              if (tile.kind !== "photo") {
+                return <div key={i} aria-hidden="true" className={classes.lifeDot} style={{ background: tile.color }} />;
+              }
+              const shown = slots[photoTile++];
+              return (
+                <div key={i} className={classes.lifePhoto}>
+                  {LIFE_PHOTOS.map((src, p) => (
+                    <img
+                      key={p}
+                      src={src}
+                      alt={p === shown ? "Life at PHIL" : ""}
+                      loading="lazy"
+                      className={classes.lifeImg}
+                      style={{ opacity: p === shown ? 1 : 0 }}
+                    />
+                  ))}
+                </div>
+              );
+            })}
           </div>
-          <h2 className={`${classes.h2} ${classes.lifeTitle}`}>Life at PHIL</h2>
-          <p className={classes.lifeText}>
-            We are a mission-driven team united by one purpose: simplifying medication access for patients. We come
-            from diverse backgrounds across healthcare, technology, and operations, and work together to deliver
-            meaningful impact for our patients, partners, and clients. If that sounds like you, explore our open roles.
-          </p>
-          <a href="/careers/" className={`${classes.btnPrimary} ${classes.btnSmall}`}>
-            Explore Open Roles
-          </a>
+          <div data-reveal="true">
+            <div className={classes.lifeWideEyebrow}>
+              <Eyebrow text="Careers" />
+            </div>
+            <h2 className={`${classes.h2} ${classes.lifeTitle}`}>Life at PHIL</h2>
+            <p className={classes.lifeText}>
+              We are a mission-driven team united by one purpose: simplifying medication access for patients. We come
+              from diverse backgrounds across healthcare, technology, and operations, and work together to deliver
+              meaningful impact for our patients, partners, and clients. If that sounds like you, explore our open roles.
+            </p>
+            <a href="/careers/" className={`${classes.btnPrimary} ${classes.btnSmall}`}>
+              Explore Open Roles
+            </a>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
-);
+    </section>
+  );
+};
 
 // ─── Investors ────────────────────────────────────────────────────────────────
 

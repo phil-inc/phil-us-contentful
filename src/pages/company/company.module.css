@@ -542,7 +542,8 @@
 .lifeTiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(8px, 1vw, 14px); }
 .lifePhoto,
 .lifeDot { aspect-ratio: 1; border-radius: 50%; transition: transform 400ms var(--ease), box-shadow 400ms var(--ease); }
-.lifePhoto { background: #D3E6E4; box-shadow: 0 10px 28px rgba(0, 97, 94, 0.14); }
+.lifePhoto { position: relative; overflow: hidden; background: #D3E6E4; box-shadow: 0 10px 28px rgba(0, 97, 94, 0.14); }
+.lifeImg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity 900ms var(--ease); }
 .lifePhoto:hover { transform: scale(1.05); box-shadow: 0 16px 36px rgba(0, 97, 94, 0.24); }
 .lifeDot:hover { transform: scale(1.05); }
 .lifeTitle { margin-bottom: 24px; }
