@@ -34,6 +34,13 @@ export const TYPES = [
 
 export const RESOURCES_DATA: ResourceItem[] = [
   {
+    title: "PHIL Helps Pharma with 2026 Transformation to Expand Affordable Access",
+    topics: ["direct", "access"],
+    type: "press",
+    url: "https://www.businesswire.com/news/home/20261215060185/en/PHIL-Helps-Pharma-with-2026-Transformation-to-Expand-Affordable-Access-for-U.S.-Patients",
+    buttonLabel: "Read",
+  },
+  {
     title: "Where Direct-to-Patient Programs Best Fit",
     topics: ["direct", "access"],
     type: "press",

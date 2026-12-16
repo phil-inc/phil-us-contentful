@@ -51,3 +51,13 @@ describe("PRESS_DATA: Pharmaceutical Commerce trade and channel coverage (MRTG-1
     expect(PRESS_DATA.filter((item) => item.url === url)).toHaveLength(1);
   });
 });
+
+describe("PRESS_DATA: 2026 affordable access press release (MRTG-1486)", () => {
+  const url = "https://www.businesswire.com/news/home/20261215060185/en/PHIL-Helps-Pharma-with-2026-Transformation-to-Expand-Affordable-Access-for-U.S.-Patients";
+
+  it("lists the release once in each hub, first in the press library", () => {
+    expect(RESOURCES_DATA.filter((item) => item.url === url && item.type === "press")).toHaveLength(1);
+    expect(PRESS_DATA.filter((item) => item.url === url)).toHaveLength(1);
+    expect(PRESS_DATA[0].url).toBe(url);
+  });
+});
