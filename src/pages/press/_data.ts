@@ -13,6 +13,13 @@ export interface PressItem {
 // Dates come from each article page, except where a comment says otherwise.
 export const PRESS_DATA: PressItem[] = [
   {
+    title: "PHIL Helps Pharma with 2026 Transformation to Expand Affordable Access",
+    outlet: "Press Release",
+    type: "Release",
+    date: "2026-12-15", // from the Business Wire URL
+    url: "https://www.businesswire.com/news/home/20261215060185/en/PHIL-Helps-Pharma-with-2026-Transformation-to-Expand-Affordable-Access-for-U.S.-Patients",
+  },
+  {
     title: "Where Direct-to-Patient Programs Best Fit",
     outlet: "Pharmaceutical Commerce",
     type: "Thought Leadership",
