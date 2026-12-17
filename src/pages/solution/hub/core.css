@@ -644,59 +644,6 @@
 
 .scope .stat-bar-head .lead { color: rgba(255, 255, 255, 0.92); }
 
-.scope .stat-banner {
-  position: relative; z-index: 3; margin-top: -110px;
-  background: var(--phil-pure); border: 1px solid var(--phil-base); border-radius: 24px;
-  box-shadow: 0 30px 70px -28px rgba(0, 75, 72, 0.32), 0 8px 24px -12px rgba(0, 75, 72, 0.14);
-  display: grid; grid-template-columns: repeat(5, 1fr); align-items: start;
-  padding: 44px 24px;
-}
-
-.scope .stat-item {
-  display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
-  gap: 10px; text-align: center; padding: 6px 24px; position: relative;
-}
-
-.scope .stat-item + .stat-item::before {
-  content: ""; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
-  width: 1px; height: 64px; background: var(--phil-base);
-}
-
-.scope .stat-item .stat-num {
-  font-family: var(--font-display); font-weight: 700; font-size: 52px; line-height: 0.95;
-  letter-spacing: -0.03em; margin: 0; color: var(--phil-foliage); font-variant-numeric: tabular-nums;
-}
-
-.scope .stat-item .stat-label {
-  font-family: var(--font-body); font-weight: 700; font-size: 15.5px; line-height: 1.35;
-  margin: 0; color: var(--phil-gunmetal);
-}
-
-.scope .stat-item .stat-vs {
-  display: block; font-weight: 400; font-size: 15.5px; line-height: 1.35;
-  margin-top: 4px; color: var(--phil-gunmetal); letter-spacing: 0;
-}
-
-.scope .stat-trustpilot { margin-top: 2px; width: 100%; line-height: 0; transform: scale(0.85); transform-origin: center top; }
-
-@media (max-width: $phil-breakpoint-md) {
-
-  .scope .stat-banner { grid-template-columns: repeat(3, 1fr); row-gap: 40px; padding: 40px 16px;  margin-top: -65px;}
-  .scope .stat-item:nth-child(3n+1)::before { display: none; }
-
-}
-
-@media (max-width: $phil-breakpoint-xs) {
-
-  .scope .stat-banner { grid-template-columns: repeat(2, 1fr); }
-  .scope .stat-item:nth-child(3n+1)::before { display: block; }
-  .scope .stat-item:nth-child(odd)::before { display: none; }
-  .scope .stat-item:last-child { grid-column: 1 / -1; }
-  .scope .stat-item .stat-num { font-size: 42px; }
-
-}
-
-
 /* =============================================================
    SECTION 3 — PHIL Pillars (4 gradient cards)
    ============================================================= */

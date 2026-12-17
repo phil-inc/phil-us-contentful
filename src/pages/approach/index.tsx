@@ -4,6 +4,7 @@ import type { HeadFC } from "gatsby";
 
 import { Layout } from "layouts/Layout/Layout";
 import PageContext from "contexts/PageContext";
+import OutcomesBanner from "components/common/OutcomesBanner/OutcomesBanner";
 import { getOgImage } from "utils/getOgImage";
 
 import * as classes from "./approach.module.css";
@@ -286,11 +287,15 @@ const ApproachOutcomesPage = () => {
           }
         });
     };
+    const src = "https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js";
+    const existing = document.querySelector<HTMLScriptElement>(`script[src="${src}"]`);
     if (window.Trustpilot) {
       initWidgets();
+    } else if (existing) {
+      existing.addEventListener("load", initWidgets);
     } else {
       const script = document.createElement("script");
-      script.src = "https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js";
+      script.src = src;
       script.async = true;
       script.onload = initWidgets;
       document.body.appendChild(script);
@@ -440,6 +445,9 @@ const ApproachOutcomesPage = () => {
               </div>
             </div>
           </section>
+
+          {/* ═══ OUTCOMES ═══ */}
+          <OutcomesBanner />
 
           {/* ═══ PATIENT JOURNEY ═══ */}
           <section id="journey" className={classes.journey}>

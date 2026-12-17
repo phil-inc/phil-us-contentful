@@ -62,8 +62,9 @@ This applies to every hub listed below — `/press/`, `/resources/`,
 ### Home — `/`
 Landing page. Hero headline ("The Simple Path to Affordable Medication
 Access") with three audience chips linking to Pharma, Patients, Providers.
-Below: an outcomes stat banner (Patient Starts, Covered Dispenses, Adherence,
-Patient Satisfaction rating) with a Trustpilot widget, a tabbed "Our Solution"
+Below: the shared outcomes banner (Patient Starts, Refill Adherence,
+Gross-to-Net Performance, Patient Satisfaction rating) with a Trustpilot
+widget — same banner on `/solution/hub/` and `/approach/`, a tabbed "Our Solution"
 carousel (Digital Access / PA & Coverage / Dispense Network / Data &
 Insights), a rotating testimonials section (Pharma / Patients / Providers
 quotes), an insights/resources card strip (Pharma DTP Research — marked
@@ -94,14 +95,15 @@ to `/contact/`.
 
 ### Approach & Outcomes — `/approach/`
 Explains PHIL's approach to Access / Affordability / Adherence. Hero with
-three challenge/solution columns, a 7-step interactive "Patient Journey"
+three challenge/solution columns, the shared outcomes banner, a 7-step interactive "Patient Journey"
 walkthrough, a "Our Solutions" section (PHIL Digital Hub's 4 pillars nested
 with PHIL Direct-to-Patient), a Trustpilot + HCP testimonials section, 4
 customer success story cards, an ROI calculator promo banner, and a closing
 CTA.
 
 ### Our Solution — PHIL Digital Hub — `/solution/hub/`
-Deep-dive on the PHIL "Core Hub" product. Hero, a stat band with Trustpilot,
+Deep-dive on the PHIL "Core Hub" product. Hero, a stat band (heading plus
+the shared outcomes banner with Trustpilot),
 a 4-card pillars grid, a 7-step "Prescription Journey" scroll-driven
 walkthrough, a 4-tab "Data & Insights" dashboard showcase, a patient/HCP
 support section with rotating reviews, a video band, an ROI calculator promo

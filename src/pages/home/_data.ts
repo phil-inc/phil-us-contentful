@@ -40,22 +40,6 @@ export const AUDIENCE_CHIPS = [
   },
 ];
 
-export const OUTCOMES = {
-  heading: "Helping Pharma Brands Grow",
-  stats: [
-    { value: 2, suffix: "X+", label: "Patient Starts", sublabel: "vs. Traditional Channels" },
-    { value: 2, suffix: "X+", label: "Covered Dispenses", sublabel: "vs. Traditional Channels" },
-    { value: 3, suffix: "X+", label: "Refill Adherence", sublabel: "vs. Traditional Channels" },
-    { value: TRUSTPILOT_SCORE, decimals: 1, suffix: "/5.0", label: "Patient Satisfaction Score" },
-  ],
-  trustpilot: {
-    locale: "en-US",
-    templateId: "5419b6ffb0d04a076446a9af",
-    businessUnitId: "60e5837e95cb800001e58b14",
-    token: "825768d4-bb04-42e7-84a3-df76f9202ad6",
-  },
-};
-
 export type SolutionCard = {
   key: string;
   tag: string;
