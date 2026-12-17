@@ -13,7 +13,7 @@ import type { Leader } from "./_data";
 import * as classes from "./leadership.module.css";
 
 import allisonLogos from "./assets/allison-logos.png";
-import deepakLogos from "./assets/deepak-logos.png";
+import chanderLogos from "./assets/chander-logos.png";
 import dhananjayLogos from "./assets/dhananjay-logos.png";
 import joshLogos from "./assets/josh-logos.png";
 import justinLogos from "./assets/justin-logos.png";
@@ -25,11 +25,30 @@ import puranLogos from "./assets/puran-logos.png";
 import robertLogos from "./assets/robert-logos.png";
 import ryanLogos from "./assets/ryan-logos.png";
 import sahilLogos from "./assets/sahil-logos.png";
+import seanLogos from "./assets/sean-logos.png";
+import deepakShutterfly from "./assets/deepak-shutterfly.png";
+import deepakEbay from "./assets/deepak-ebay.png";
+import deepakOracle from "./assets/deepak-oracle.png";
+import allisonPhoto from "./assets/allison.png";
+import chanderPhoto from "./assets/chander.png";
+import deepakPhoto from "./assets/deepak.png";
+import dhananjayPhoto from "./assets/dhananjay.png";
+import joshPhoto from "./assets/josh.png";
+import justinPhoto from "./assets/justin.png";
+import lirysPhoto from "./assets/lirys.png";
+import mariaPhoto from "./assets/maria.png";
+import peggyPhoto from "./assets/peggy.png";
+import peterPhoto from "./assets/peter.png";
+import puranPhoto from "./assets/puran.png";
+import robertPhoto from "./assets/robert.png";
+import ryanPhoto from "./assets/ryan.png";
+import sahilPhoto from "./assets/sahil.png";
+import seanPhoto from "./assets/sean.png";
 
 // Previous-experience logo strips. A leader without an entry shows no strip.
 const LEADER_LOGOS: Record<string, string> = {
   allison: allisonLogos,
-  deepak: deepakLogos,
+  chander: chanderLogos,
   dhananjay: dhananjayLogos,
   josh: joshLogos,
   justin: justinLogos,
@@ -41,10 +60,36 @@ const LEADER_LOGOS: Record<string, string> = {
   robert: robertLogos,
   ryan: ryanLogos,
   sahil: sahilLogos,
+  sean: seanLogos,
+};
+
+// Leaders whose logos are separate files, each with its card height in px (the modal shows 1.5x).
+const LEADER_LOGO_FILES: Record<string, { name: string; src: string; height: number }[]> = {
+  deepak: [
+    { name: "Shutterfly", src: deepakShutterfly, height: 18 },
+    { name: "eBay", src: deepakEbay, height: 22 },
+    { name: "Oracle", src: deepakOracle, height: 13 },
+  ],
 };
 
 // Headshots. A leader without an entry shows a monogram in the photo slot.
-const LEADER_PHOTOS: Record<string, string> = {};
+const LEADER_PHOTOS: Record<string, string> = {
+  allison: allisonPhoto,
+  chander: chanderPhoto,
+  deepak: deepakPhoto,
+  dhananjay: dhananjayPhoto,
+  josh: joshPhoto,
+  justin: justinPhoto,
+  lirys: lirysPhoto,
+  maria: mariaPhoto,
+  peggy: peggyPhoto,
+  peter: peterPhoto,
+  puran: puranPhoto,
+  robert: robertPhoto,
+  ryan: ryanPhoto,
+  sahil: sahilPhoto,
+  sean: seanPhoto,
+};
 
 const TRUSTPILOT_URL = "https://www.trustpilot.com/review/phil.us";
 
@@ -232,6 +277,7 @@ const LeaderCard = ({
   bioRef: (el: HTMLDivElement | null) => void;
 }) => {
   const logos = LEADER_LOGOS[leader.id];
+  const logoFiles = LEADER_LOGO_FILES[leader.id];
   return (
     <div
       role="button"
@@ -254,8 +300,14 @@ const LeaderCard = ({
             <div className={classes.cardName}>{leader.name}</div>
             <div className={classes.cardTitle}>{leader.title}</div>
           </div>
-          {logos && (
-            <img src={logos} alt="Previous experience" className={classes.cardLogos} />
+          {logoFiles ? (
+            <div className={`${classes.cardLogos} ${classes.logoFiles}`}>
+              {logoFiles.map((l) => (
+                <img key={l.name} src={l.src} alt={l.name} style={{ height: l.height }} />
+              ))}
+            </div>
+          ) : (
+            logos && <img src={logos} alt="Previous experience" className={classes.cardLogos} />
           )}
           <div className={classes.cardFoot}>
             <a
@@ -311,6 +363,7 @@ const LeaderModal = ({
   const prev = LEADERS[(index - 1 + n) % n];
   const next = LEADERS[(index + 1) % n];
   const logos = LEADER_LOGOS[leader.id];
+  const logoFiles = LEADER_LOGO_FILES[leader.id];
 
   return (
     <div className={classes.modalBackdrop} onClick={onClose}>
@@ -337,10 +390,18 @@ const LeaderModal = ({
             <div className={classes.modalName}>{leader.name}</div>
             <div className={classes.modalTitle}>{leader.title}</div>
           </div>
-          {logos && (
-            <div className={classes.modalLogos}>
-              <img src={logos} alt="Previous experience" />
+          {logoFiles ? (
+            <div className={`${classes.modalLogos} ${classes.logoFilesLg}`}>
+              {logoFiles.map((l) => (
+                <img key={l.name} src={l.src} alt={l.name} style={{ height: Math.round(l.height * 1.5) }} />
+              ))}
             </div>
+          ) : (
+            logos && (
+              <div className={classes.modalLogos}>
+                <img src={logos} alt="Previous experience" />
+              </div>
+            )
           )}
           <p className={classes.modalBio}>{leader.bio}</p>
           <a

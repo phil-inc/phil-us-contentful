@@ -333,6 +333,27 @@
   margin-top: auto;
 }
 
+.logoFiles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  max-width: 100%;
+}
+
+.logoFiles img,
+.modalLogos.logoFilesLg img {
+  width: auto;
+  display: block;
+}
+
+.modalLogos.logoFilesLg {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+}
+
 .cardLogos + .cardFoot {
   margin-top: 0;
 }

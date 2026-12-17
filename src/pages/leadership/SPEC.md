@@ -31,20 +31,15 @@ Pictures are keyed by `id` in `index.tsx`: `LEADER_PHOTOS` (headshots) and `LEAD
 - Below 720px: no hover preview, full-screen modal with a 4:3 photo, tighter hero and CTA padding.
 
 ## Assets
-`assets/<id>-logos.png` — previous-experience logo strips for 13 leaders: allison, deepak, dhananjay, josh, justin, lirys, maria, peggy, peter, puran, robert, ryan, sahil.
-
-Not in the repo (the copies in the design export are damaged):
-- All 15 headshots. Each photo slot shows the leader's initials until a headshot is added to `assets/` and to `LEADER_PHOTOS`.
-- The logo strips for chander and sean. These cards show no strip until one is added to `LEADER_LOGOS`.
+- `assets/<id>.png` — headshots for all 15 leaders, from the design export.
+- `assets/<id>-logos.png` — previous-experience logo strips for 14 leaders.
+- `assets/deepak-{shutterfly,ebay,oracle}.png` — Deepak's logos as separate files, sized per logo as in the design (`LEADER_LOGO_FILES`).
 
 ## Deviation log
 
 | What changed | Design value | Implementation value | Why |
 |---|---|---|---|
 | Announcement banner, header, footer | Inline in design | Shared Layout | Site-level layout |
-| Headshots | `assets/team/<id>.png` | Initials monogram | Design pictures are damaged |
-| Deepak logos | Three separate logo files (Shutterfly, eBay, Oracle) | `deepak-logos.png` strip | Separate logo files are damaged |
-| Chander and Sean logos | Logo strip | No strip | Design pictures are damaged |
 | Hover mode / stats style props | Editor toggles | Fixed to "Bio preview" and "Foliage panel" (design defaults) | Design-tool options only |
 | Hover state | JS mouse enter/leave | CSS `:hover` / `:focus-visible` | Same effect without state |
 | Internal links | `https://phil.us/demo/`, `https://phil.us/careers/` | `/demo/`, `/careers/` | Internal links are relative |
