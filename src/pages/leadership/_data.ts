@@ -15,9 +15,9 @@ export type LeadershipStat = {
 };
 
 export const LEADERSHIP_STATS: LeadershipStat[] = [
-  { value: 2, suffix: "x+", label: "Patient starts vs. traditional access channels" },
-  { value: 3, suffix: "x", label: "Refill adherence" },
-  { value: 3, suffix: "x+", label: "Gross-to-net performance vs. traditional access channels" },
+  { value: 2, suffix: "x+", label: "Patient starts vs. traditional access\u00a0channels" },
+  { value: 3, suffix: "x", label: "Refill adherence vs. traditional access\u00a0channels" },
+  { value: 3, suffix: "x+", label: "Gross-to-net performance vs. traditional access\u00a0channels" },
   { value: TRUSTPILOT_SCORE, suffix: "/5.0", label: "Patient rating on Trustpilot" },
 ];
 

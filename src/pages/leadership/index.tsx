@@ -135,7 +135,7 @@ const HeroSection = () => {
             <span className={classes.accent}>Should Be Simple</span>
           </h1>
           <p className={classes.heroLead}>
-            PHIL began with a patient, and a mission to simplify medication
+            PHIL began with a patient and a mission to simplify medication
             access for all. Our leaders bring deep experience across pharma,
             healthcare technology, and strategic operations, and we’re focused
             on one thing: helping more patients access, afford, and stay on
