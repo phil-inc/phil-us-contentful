@@ -26,7 +26,7 @@ The page query `CompanyLeadershipPhotos` reads the team portraits from the Conte
 4. **What We Do** — H2, Problem / Mission / Platform story, YouTube `UUaMXEu4fII` (muted autoplay), compliance text + SOC / HIPAA / LegitScript badges, Access / Affordability / Adherence cards joined by animated dashed connectors to a "Powering Every Step" bar, "See How It Works" → `/approach/`.
 5. **Testimonials** — pharma (featured green card), patient, provider quotes; Trustpilot widget below.
 6. **Life at PHIL** — tile grid of photo circles and brand-colour dots, copy, "Explore Open Roles" → `/careers/`.
-7. **Select Investors** — logo row.
+7. **Our Investors** — logo row.
 8. **Closing CTA** — "Ready to Simplify Access for Your Brand?", "Book Demo" → `/demo/`.
 
 ## Interactivity

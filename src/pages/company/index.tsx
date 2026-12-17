@@ -677,7 +677,7 @@ const InvestorsSection = () => (
   <section className={classes.investors}>
     <div className={`xl-container ${classes.investorsInner}`}>
       <div data-reveal="true" className={classes.investorsHead}>
-        <h2 className={classes.h2}>Select Investors</h2>
+        <h2 className={classes.h2}>Our Investors</h2>
         <p className={classes.investorsLead}>
           PHIL is an established Series D company backed by leading healthcare and technology investors.
         </p>
