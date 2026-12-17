@@ -242,6 +242,15 @@ form. This is the destination for every "Book Demo" button sitewide.
   everyone else (non-target-account emails). Shows a "we'll be in touch" thank
   you message and a demo video to watch while waiting.
 
+### Company (About Us) — `/company/`
+About/company overview page, linked from the "About" group in the main nav
+and from the footer. Hero with company values, an outcomes stat band, a
+leadership team carousel linking to `/leadership/`, a "What We Do" section
+(story, video, compliance badges, Access / Affordability / Adherence cards)
+linking to `/approach/`, testimonials with a Trustpilot widget, a "Life at
+PHIL" careers block linking to `/careers/`, investor logos, and a closing
+CTA to `/demo/`. The Contentful `company` entry no longer renders.
+
 ### Contact Us — `/contact/`
 Contact page with no form — just contact info cards.
 
@@ -300,8 +309,6 @@ Say the page isn't covered here and ask, rather than guessing.
 
 The Contentful pages are:
 
-- **`/company/`** — About/company overview page, linked from the "About" group
-  in the main nav and from the footer.
 - **`/leadership/`** — Leadership team page (exec bios and photos), same nav
   group as above.
 - **`/careers/`** — the page **shell/design**: headline, layout, and the copy
