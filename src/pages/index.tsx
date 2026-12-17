@@ -8,11 +8,11 @@ import { webPageSchema } from "utils/seo/schema";
 import { Layout } from "layouts/Layout/Layout";
 import PageContext from "contexts/PageContext";
 import NewBadge from "components/common/NewBadge/NewBadge";
+import OutcomesBanner from "components/common/OutcomesBanner/OutcomesBanner";
 
 import {
   HERO,
   AUDIENCE_CHIPS,
-  OUTCOMES,
   SOLUTION,
   VOICES,
   INSIGHTS,
@@ -222,84 +222,6 @@ function HeroSection() {
             ))}
           </div>
         </div>
-      </div>
-    </section>
-  );
-}
-
-// ─── Outcomes Banner ─────────────────────────────────────────────────────────
-
-function OutcomesBanner() {
-  const tpRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const script = document.createElement("script");
-    script.src = "//widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js";
-    script.async = true;
-    script.onload = () => {
-      if (tpRef.current && window.Trustpilot) {
-        window.Trustpilot.loadFromElement(tpRef.current);
-      }
-    };
-    document.head.appendChild(script);
-    return () => {
-      document.head.removeChild(script);
-    };
-  }, []);
-
-  return (
-    <section className={`${classes.outcomeSection} ${classes.reveal}`} aria-label="Outcomes">
-      <div className={classes.outcomes}>
-      <div className={classes.outcomesInner}>
-        <div className={classes.outcomesHead}>{OUTCOMES.heading}</div>
-        <div className={classes.outcomesGrid}>
-          {OUTCOMES.stats.map((stat, i) => (
-            <div key={i} className={classes.outcome}>
-              <div className={classes.outcomeNum}>
-                <CountUp
-                  value={stat.value}
-                  suffix={stat.suffix}
-                  decimals={stat.decimals || 0}
-                />
-              </div>
-              <div className={classes.outcomeLabel}>
-                {stat.sublabel ? (
-                  <>
-                    {stat.label}
-                    <br />
-                    {stat.sublabel}
-                  </>
-                ) : (
-                  stat.label
-                )}
-              </div>
-              {i === OUTCOMES.stats.length - 1 && (
-                <div
-                  ref={tpRef}
-                  className={`trustpilot-widget ${classes.trustpilot}`}
-                  data-locale={OUTCOMES.trustpilot.locale}
-                  data-template-id={OUTCOMES.trustpilot.templateId}
-                  data-businessunit-id={OUTCOMES.trustpilot.businessUnitId}
-                  data-style-height="20px"
-                  data-style-width="180px"
-                  data-style-alignment="left"
-                  data-theme="dark"
-                  data-token={OUTCOMES.trustpilot.token}
-                  data-text-color="#ffffff"
-                >
-                  <a
-                    href="https://www.trustpilot.com/review/phil.us"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Trustpilot
-                  </a>
-                </div>
-              )}
-            </div>
-          ))}
-        </div>
-      </div>
       </div>
     </section>
   );
