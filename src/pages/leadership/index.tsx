@@ -414,7 +414,7 @@ const LeaderCard = ({
                   key={l.name}
                   src={l.src}
                   alt={`${l.name} logo`}
-                  style={{ height: l.height }}
+                  style={{ "--logo-h": `${l.height}px` } as React.CSSProperties}
                 />
               ))}
             </div>

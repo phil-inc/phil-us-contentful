@@ -293,11 +293,12 @@
 }
 
 .cardBody {
-  padding: 16px 16px 14px;
+  padding: 20px 20px 16px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 14px;
   flex: 1;
+  min-width: 0;
 }
 
 .cardHead {
@@ -335,6 +336,7 @@
 }
 
 .cardLogos img {
+  height: var(--logo-h);
   width: auto;
   max-width: 42%;
   min-width: 0;
@@ -435,7 +437,7 @@
   }
 }
 
-@media (max-width: 899px) {
+@media (max-width: 999px) {
   .teamGrid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -447,9 +449,52 @@
   }
 }
 
-@media (max-width: 619px) {
+@media (max-width: 759px) {
   .teamGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* One column: the design lays each card out as photo left, details right. */
+@media (max-width: 559px) {
+  .teamGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cardFront {
+    flex-direction: row;
+  }
+
+  .cardPhotoWrap {
+    aspect-ratio: auto;
+    width: 118px;
+    flex: none;
+    min-height: 150px;
+  }
+
+  .cardBody {
+    padding: 14px 14px 12px;
+    gap: 10px;
+  }
+
+  .cardHead {
+    min-height: 0;
+  }
+
+  .cardName {
+    font-size: 18px;
+  }
+
+  .cardTitle {
+    font-size: 14px;
+  }
+
+  .cardLogos {
+    gap: 12px;
+  }
+
+  .cardLogos img {
+    height: calc(var(--logo-h) * 0.9);
   }
 }
 

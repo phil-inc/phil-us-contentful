@@ -27,7 +27,7 @@ Pictures are keyed by `id` in `index.tsx`: `LEADER_PHOTOS` (headshots) and `LEAD
 4. **CTA** — "Experience An Outcomes-Based Partnership", "Book Demo" → `/demo/`.
 
 ## Responsive
-- Team grid: 4 columns, 3 below 900px, 2 below 620px; gap 14px below 720px.
+- Team grid: 4 columns, 3 below 1000px, 2 below 760px, 1 below 560px (photo left, details right, logos 0.9x); gap 14px below 720px.
 - Below 720px: no hover preview, full-screen modal with a 4:3 photo, tighter hero and CTA padding.
 
 ## Assets
