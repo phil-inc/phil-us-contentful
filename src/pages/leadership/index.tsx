@@ -12,22 +12,37 @@ import { LEADERS, LEADERSHIP_STATS } from "./_data";
 import type { Leader } from "./_data";
 import * as classes from "./leadership.module.css";
 
-import chanderLogos from "./assets/chander-logos.png";
-import dhananjayLogos from "./assets/dhananjay-logos.png";
-import joshLogos from "./assets/josh-logos.png";
-import justinLogos from "./assets/justin-logos.png";
-import mariaLogos from "./assets/maria-logos.png";
-import peggyLogos from "./assets/peggy-logos.png";
-import peterLogos from "./assets/peter-logos.png";
-import puranLogos from "./assets/puran-logos.png";
-import robertLogos from "./assets/robert-logos.png";
-import ryanLogos from "./assets/ryan-logos.png";
-import sahilLogos from "./assets/sahil-logos.png";
-import seanLogos from "./assets/sean-logos.png";
-import deepakShutterfly from "./assets/deepak-shutterfly.png";
-import deepakEbay from "./assets/deepak-ebay.png";
-import deepakOracle from "./assets/deepak-oracle.png";
-import kaleoLogo from "./assets/kaleo-logo.png";
+import shutterflyLogo from "./assets/logos/shutterfly.png";
+import ebayLogo from "./assets/logos/ebay.png";
+import oracleLogo from "./assets/logos/oracle.png";
+import intuitLogo from "./assets/logos/intuit.png";
+import yahooLogo from "./assets/logos/yahoo.png";
+import amazonLogo from "./assets/logos/amazon.png";
+import sapLogo from "./assets/logos/sap.png";
+import kyruusHealthLogo from "./assets/logos/kyruus-health.png";
+import actifioLogo from "./assets/logos/actifio.png";
+import jpMorganLogo from "./assets/logos/jp-morgan.png";
+import bcgLogo from "./assets/logos/bcg.png";
+import kaleoLogo from "./assets/logos/kaleo.png";
+import scienceExchangeLogo from "./assets/logos/science-exchange.png";
+import caresyntaxLogo from "./assets/logos/caresyntax.png";
+import rexamLogo from "./assets/logos/rexam.png";
+import schlumbergerLogo from "./assets/logos/schlumberger.png";
+import googleLogo from "./assets/logos/google.png";
+import grubhubLogo from "./assets/logos/grubhub.png";
+import m1FinanceLogo from "./assets/logos/m1-finance.png";
+import targetLogo from "./assets/logos/target.png";
+import managedByQLogo from "./assets/logos/managed-by-q.png";
+import bankOfAmericaLogo from "./assets/logos/bank-of-america.png";
+import merrillLynchLogo from "./assets/logos/merrill-lynch.png";
+import vitallyLogo from "./assets/logos/vitally.png";
+import perchLogo from "./assets/logos/perch.png";
+import wayfairLogo from "./assets/logos/wayfair.png";
+import kearneyLogo from "./assets/logos/kearney.png";
+import incredibleHealthLogo from "./assets/logos/incredible-health.png";
+import instacartLogo from "./assets/logos/instacart.png";
+import bainAndCompanyLogo from "./assets/logos/bain-and-company.png";
+import brgLogo from "./assets/logos/brg.png";
 import allisonPhoto from "./assets/allison.png";
 import chanderPhoto from "./assets/chander.png";
 import deepakPhoto from "./assets/deepak.png";
@@ -44,32 +59,87 @@ import ryanPhoto from "./assets/ryan.png";
 import sahilPhoto from "./assets/sahil.png";
 import seanPhoto from "./assets/sean.png";
 
-// Previous-experience logo strips. A leader without an entry shows no strip.
-const LEADER_LOGOS: Record<string, string> = {
-  chander: chanderLogos,
-  dhananjay: dhananjayLogos,
-  josh: joshLogos,
-  justin: justinLogos,
-  maria: mariaLogos,
-  peggy: peggyLogos,
-  peter: peterLogos,
-  puran: puranLogos,
-  robert: robertLogos,
-  ryan: ryanLogos,
-  sahil: sahilLogos,
-  sean: seanLogos,
+// Previous-experience logos, with each logo's card height in px from the design (the modal shows 1.5x).
+type Logo = { name: string; src: string; height: number };
+const LOGOS: Record<string, Logo> = {
+  shutterfly: { name: "Shutterfly", src: shutterflyLogo, height: 18 },
+  ebay: { name: "eBay", src: ebayLogo, height: 22 },
+  oracle: { name: "Oracle", src: oracleLogo, height: 13 },
+  intuit: { name: "Intuit", src: intuitLogo, height: 16 },
+  yahoo: { name: "Yahoo!", src: yahooLogo, height: 18 },
+  amazon: { name: "Amazon", src: amazonLogo, height: 18 },
+  sap: { name: "SAP", src: sapLogo, height: 22 },
+  "kyruus-health": { name: "Kyruus Health", src: kyruusHealthLogo, height: 18 },
+  actifio: { name: "Actifio", src: actifioLogo, height: 19 },
+  "jp-morgan": { name: "J.P. Morgan", src: jpMorganLogo, height: 16 },
+  bcg: { name: "Boston Consulting Group", src: bcgLogo, height: 22 },
+  kaleo: { name: "Kaléo", src: kaleoLogo, height: 22 },
+  "science-exchange": {
+    name: "Science Exchange",
+    src: scienceExchangeLogo,
+    height: 17,
+  },
+  caresyntax: { name: "Caresyntax", src: caresyntaxLogo, height: 16 },
+  rexam: { name: "Rexam", src: rexamLogo, height: 16 },
+  schlumberger: { name: "Schlumberger", src: schlumbergerLogo, height: 17 },
+  google: { name: "Google", src: googleLogo, height: 20 },
+  grubhub: { name: "Grubhub", src: grubhubLogo, height: 16 },
+  "m1-finance": { name: "M1 Finance", src: m1FinanceLogo, height: 21 },
+  target: { name: "Target", src: targetLogo, height: 16 },
+  "managed-by-q": { name: "Managed by Q", src: managedByQLogo, height: 17 },
+  "bank-of-america": {
+    name: "Bank of America",
+    src: bankOfAmericaLogo,
+    height: 12,
+  },
+  "merrill-lynch": { name: "Merrill Lynch", src: merrillLynchLogo, height: 17 },
+  vitally: { name: "Vitally", src: vitallyLogo, height: 18 },
+  perch: { name: "Perch", src: perchLogo, height: 24 },
+  wayfair: { name: "Wayfair", src: wayfairLogo, height: 17 },
+  kearney: { name: "Kearney", src: kearneyLogo, height: 12 },
+  "incredible-health": {
+    name: "Incredible Health",
+    src: incredibleHealthLogo,
+    height: 16,
+  },
+  instacart: { name: "Instacart", src: instacartLogo, height: 14 },
+  "bain-and-company": {
+    name: "Bain & Company",
+    src: bainAndCompanyLogo,
+    height: 19,
+  },
+  brg: { name: "Berkeley Research Group", src: brgLogo, height: 19 },
 };
 
-// Leaders whose logos are separate files, each with its card height in px (the modal shows 1.5x).
-const LEADER_LOGO_FILES: Record<string, { name: string; src: string; height: number }[]> = {
-  deepak: [
-    { name: "Shutterfly", src: deepakShutterfly, height: 18 },
-    { name: "eBay", src: deepakEbay, height: 22 },
-    { name: "Oracle", src: deepakOracle, height: 13 },
-  ],
-  allison: [{ name: "Kaléo", src: kaleoLogo, height: 22 }],
-  lirys: [{ name: "Kaléo", src: kaleoLogo, height: 22 }],
+const LEADER_LOGO_SLUGS: Record<string, string[]> = {
+  deepak: ["shutterfly", "ebay", "oracle"],
+  puran: ["shutterfly", "intuit", "yahoo"],
+  chander: ["amazon", "sap"],
+  sean: ["kyruus-health", "actifio", "jp-morgan"],
+  sahil: ["bcg"],
+  allison: ["kaleo"],
+  josh: ["bcg", "science-exchange", "caresyntax"],
+  maria: ["google", "grubhub", "m1-finance"],
+  robert: ["target", "managed-by-q"],
+  peter: ["bain-and-company", "brg"],
+  lirys: ["kaleo"],
+  dhananjay: ["amazon", "rexam", "schlumberger"],
+  peggy: ["bank-of-america", "merrill-lynch", "vitally"],
+  ryan: ["perch", "wayfair", "kearney"],
+  justin: ["incredible-health", "instacart"],
 };
+
+// Extra modal logo scale on small screens, from the design.
+const MOBILE_MODAL_LOGO_SCALE: Record<string, number> = {
+  chander: 1.1,
+  sahil: 1.2,
+  allison: 1.15,
+  lirys: 1.15,
+  justin: 1.1,
+};
+
+const leaderLogos = (id: string) =>
+  (LEADER_LOGO_SLUGS[id] ?? []).map((slug) => LOGOS[slug]);
 
 // Headshots. A leader without an entry shows a monogram in the photo slot.
 const LEADER_PHOTOS: Record<string, string> = {
@@ -105,13 +175,29 @@ const StarPath = () => (
 );
 
 const LinkedInIcon = () => (
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="#00827E" aria-hidden="true">
+  <svg
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="#00827E"
+    aria-hidden="true"
+  >
     <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z" />
   </svg>
 );
 
 const ArrowIcon = () => (
-  <svg width="20" height="12" viewBox="0 0 20 12" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+  <svg
+    width="20"
+    height="12"
+    viewBox="0 0 20 12"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.6"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
     <path d="M1 6h17M13 1l5 5-5 5" />
   </svg>
 );
@@ -120,7 +206,13 @@ const stopPropagation = (e: React.SyntheticEvent) => e.stopPropagation();
 
 // ─── Leader photo ─────────────────────────────────────────────────────────────
 
-const LeaderPhoto = ({ leader, className }: { leader: Leader; className: string }) => {
+const LeaderPhoto = ({
+  leader,
+  className,
+}: {
+  leader: Leader;
+  className: string;
+}) => {
   const photo = LEADER_PHOTOS[leader.id];
   if (photo) return <img src={photo} alt={leader.name} className={className} />;
   return (
@@ -182,8 +274,8 @@ const HeroSection = () => {
             PHIL began with a patient and a mission to simplify medication
             access for all. Our leaders bring deep experience across pharma,
             healthcare technology, and strategic operations. Together, we’re
-            focused on one thing: helping more patients access, afford, and
-            stay on their prescribed therapies.
+            focused on one thing: helping more patients access, afford, and stay
+            on their prescribed therapies.
           </p>
         </div>
 
@@ -220,14 +312,26 @@ const HeroSection = () => {
                       <span className={classes.tpStars}>
                         {[0, 1, 2, 3, 4].map((s) => (
                           <span key={s} className={classes.tpStar}>
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true">
+                            <svg
+                              width="14"
+                              height="14"
+                              viewBox="0 0 24 24"
+                              fill="#FFFFFF"
+                              aria-hidden="true"
+                            >
                               <StarPath />
                             </svg>
                           </span>
                         ))}
                       </span>
                       <span className={classes.tpBrand}>
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#00B67A" aria-hidden="true">
+                        <svg
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="#00B67A"
+                          aria-hidden="true"
+                        >
                           <StarPath />
                         </svg>
                         <span>Trustpilot</span>
@@ -280,8 +384,7 @@ const LeaderCard = ({
   onOpen: () => void;
   bioRef: (el: HTMLDivElement | null) => void;
 }) => {
-  const logos = LEADER_LOGOS[leader.id];
-  const logoFiles = LEADER_LOGO_FILES[leader.id];
+  const logos = leaderLogos(leader.id);
   return (
     <div
       role="button"
@@ -304,20 +407,17 @@ const LeaderCard = ({
             <div className={classes.cardName}>{leader.name}</div>
             <div className={classes.cardTitle}>{leader.title}</div>
           </div>
-          {logoFiles ? (
-            <div className={`${classes.cardLogos} ${classes.logoFiles}`}>
-              {logoFiles.map((l) => (
-                <img key={l.name} src={l.src} alt={l.name} style={{ height: l.height }} />
+          {logos.length > 0 && (
+            <div className={classes.cardLogos}>
+              {logos.map((l) => (
+                <img
+                  key={l.name}
+                  src={l.src}
+                  alt={`${l.name} logo`}
+                  style={{ height: l.height }}
+                />
               ))}
             </div>
-          ) : (
-            logos && (
-              <img
-                src={logos}
-                alt="Previous experience"
-                className={`${classes.cardLogos} ${classes.logoStrip}`}
-              />
-            )
           )}
           <div className={classes.cardFoot}>
             <a
@@ -372,8 +472,7 @@ const LeaderModal = ({
   const leader = LEADERS[index];
   const prev = LEADERS[(index - 1 + n) % n];
   const next = LEADERS[(index + 1) % n];
-  const logos = LEADER_LOGOS[leader.id];
-  const logoFiles = LEADER_LOGO_FILES[leader.id];
+  const logos = leaderLogos(leader.id);
 
   return (
     <div className={classes.modalBackdrop} onClick={onClose}>
@@ -392,7 +491,12 @@ const LeaderModal = ({
             <div className={classes.modalCounter}>
               {index + 1} of {n}
             </div>
-            <button type="button" aria-label="Close" className={classes.modalClose} onClick={onClose}>
+            <button
+              type="button"
+              aria-label="Close"
+              className={classes.modalClose}
+              onClick={onClose}
+            >
               ×
             </button>
           </div>
@@ -400,18 +504,27 @@ const LeaderModal = ({
             <div className={classes.modalName}>{leader.name}</div>
             <div className={classes.modalTitle}>{leader.title}</div>
           </div>
-          {logoFiles ? (
-            <div className={`${classes.modalLogos} ${classes.logoFilesLg}`}>
-              {logoFiles.map((l) => (
-                <img key={l.name} src={l.src} alt={l.name} style={{ height: Math.round(l.height * 1.5) }} />
+          {logos.length > 0 && (
+            <div
+              className={classes.modalLogos}
+              style={
+                {
+                  "--logo-count": logos.length,
+                  "--logo-scale": MOBILE_MODAL_LOGO_SCALE[leader.id] ?? 1,
+                } as React.CSSProperties
+              }
+            >
+              {logos.map((l) => (
+                <img
+                  key={l.name}
+                  src={l.src}
+                  alt={`${l.name} logo`}
+                  style={
+                    { "--logo-h": `${l.height * 1.5}px` } as React.CSSProperties
+                  }
+                />
               ))}
             </div>
-          ) : (
-            logos && (
-              <div className={classes.modalLogos}>
-                <img src={logos} alt="Previous experience" />
-              </div>
-            )
           )}
           <p className={classes.modalBio}>{leader.bio}</p>
           <a
@@ -424,13 +537,21 @@ const LeaderModal = ({
             View LinkedIn Profile
           </a>
           <div className={classes.modalNav}>
-            <button type="button" className={classes.modalPrev} onClick={() => onStep(-1)}>
+            <button
+              type="button"
+              className={classes.modalPrev}
+              onClick={() => onStep(-1)}
+            >
               <span className={classes.modalPrevIcon}>←</span>
               <span className={classes.modalNavText}>
                 Previous<strong>{prev.name}</strong>
               </span>
             </button>
-            <button type="button" className={classes.modalNext} onClick={() => onStep(1)}>
+            <button
+              type="button"
+              className={classes.modalNext}
+              onClick={() => onStep(1)}
+            >
               <span className={classes.modalNavText}>
                 Next<strong>{next.name}</strong>
               </span>
@@ -518,7 +639,9 @@ const CtaSection = () => (
   <section className={classes.cta}>
     <div className={`xl-container ${classes.ctaInner}`}>
       <div className={classes.ctaCopy}>
-        <h2 className={classes.ctaTitle}>Experience An Outcomes-Based Partnership</h2>
+        <h2 className={classes.ctaTitle}>
+          Experience An Outcomes-Based Partnership
+        </h2>
         <p className={classes.ctaText}>
           See how PHIL can help your brand improve patient starts, coverage, and
           adherence, with an expert team to scale your growth.
@@ -552,7 +675,8 @@ export default LeadershipPage;
 
 // ─── SEO ──────────────────────────────────────────────────────────────────────
 
-const LEADERSHIP_TITLE = "Meet the PHIL Leadership Team | Medication Access Experts";
+const LEADERSHIP_TITLE =
+  "Meet the PHIL Leadership Team | Medication Access Experts";
 const LEADERSHIP_DESC =
   "PHIL began with a patient and a mission to simplify medication access. Meet the leaders across pharma, health tech, and operations who guide PHIL today.";
 const LEADERSHIP_PATH = "/leadership/";

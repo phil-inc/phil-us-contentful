@@ -323,18 +323,25 @@
   text-wrap: pretty;
 }
 
+/* One row like the design; each logo is capped at 42% and shrinks with the card. */
 .cardLogos {
-  width: 100%;
-  max-width: 230px;
-  height: auto;
-  display: block;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  min-height: 30px;
   margin-top: auto;
 }
 
-/* Transparent strip, shown at its own size (logos as tall as Deepak's) and shrunk only to fit the card. */
-.cardLogos.logoStrip {
+.cardLogos img {
   width: auto;
-  max-width: 100%;
+  max-width: 42%;
+  min-width: 0;
+  flex: 0 1 auto;
+  object-fit: contain;
+  object-position: left center;
+  display: block;
 }
 
 .cardFoot {
@@ -344,37 +351,6 @@
   border-top: 1px solid #d5e8e6;
   padding-top: 10px;
   margin-top: auto;
-}
-
-.logoFiles {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  max-width: 100%;
-}
-
-/* One row like the design; logos shrink together when the card is narrower than 268px. */
-.logoFiles img {
-  width: auto;
-  max-width: 42%;
-  min-width: 0;
-  flex-shrink: 1;
-  object-fit: contain;
-  object-position: left center;
-  display: block;
-}
-
-.modalLogos.logoFilesLg img {
-  width: auto;
-  max-width: 120px;
-  display: block;
-}
-
-.modalLogos.logoFilesLg {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 28px;
 }
 
 .cardLogos + .cardFoot {
@@ -580,14 +556,20 @@
   padding: 14px 18px;
   align-self: flex-start;
   max-width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+  min-width: 0;
 }
 
-/* Strips are drawn at their own pixel size: scaling them up makes them blurry. */
 .modalLogos img {
+  height: var(--logo-h);
   width: auto;
-  max-width: 100%;
+  max-width: 120px;
+  min-width: 0;
+  flex: 0 1 auto;
   object-fit: contain;
-  object-position: left center;
   display: block;
 }
 
@@ -781,6 +763,16 @@
     max-height: 100%;
     border-radius: 0;
     grid-template-columns: 1fr;
+  }
+
+  .modalLogos {
+    flex-wrap: nowrap;
+    gap: 14px;
+  }
+
+  .modalLogos img {
+    height: calc(var(--logo-h) * var(--logo-scale));
+    max-width: calc((100% - (var(--logo-count) - 1) * 14px) / var(--logo-count));
   }
 
   .modalPhoto {
