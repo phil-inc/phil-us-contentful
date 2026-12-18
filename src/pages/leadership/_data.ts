@@ -82,7 +82,7 @@ export const LEADERS: Leader[] = [
     id: "robert",
     name: "Robert Schumaker",
     title: "Senior Vice President,\nPharmacy Network &\nWholesale Operations",
-    bio: "Robert Schumaker leads operations at PHIL, including its pharmacy network, wholesale facility, and hub operations, ensuring prescription fulfillment is seamless and reliable for manufacturers and patients nationwide. He brings 20+ years of operations experience, including seven years at PHIL and earlier leadership roles at Managed by Q, Macy's, and Target. His expertise is in building a strong operational foundation that ensures the most efficient path to fulfillment on every order.",
+    bio: "Robert Schumaker leads pharmacy network and wholesale operations at PHIL, ensuring prescription fulfillment is seamless and reliable for manufacturers and patients nationwide. He brings 20+ years of operations expertise, including seven years at PHIL and earlier corporate leadership roles at Managed by Q, Macy's, and Target. His expertise is in building a strong operational foundation that ensures the most efficient path to fulfillment on every order.",
     linkedIn: "https://www.linkedin.com/in/robert-schumaker-77714556/",
   },
   {
