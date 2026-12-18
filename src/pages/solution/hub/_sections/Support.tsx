@@ -13,7 +13,7 @@ export const SupportSection: React.FC = () => (
       <article className="support-tile patients">
         <div className="st-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" /></svg></div>
         <h3>Patient Support Team</h3>
-        <p className="st-desc">Provides hands-on assistance throughout the entire medication access journey, offering live support via phone and email to help patients navigate coverage options, address questions, and stay informed about their prescriptions, improving patient education, trust, and satisfaction.</p>
+        <p className="st-desc">Supports patients at every stage of their access journey. We combine dedicated human support with thoughtful AI assistance to ensure every patient has the support and guidance they need, anytime and anywhere they need it. Our support function handles complex questions and support needs configured around each brand, so patients always have access to quick, reliable support.</p>
       </article>
       <div className="support-connector" aria-hidden="true">
         <span className="sc-line left"></span>
