@@ -12,12 +12,10 @@ import { LEADERS, LEADERSHIP_STATS } from "./_data";
 import type { Leader } from "./_data";
 import * as classes from "./leadership.module.css";
 
-import allisonLogos from "./assets/allison-logos.png";
 import chanderLogos from "./assets/chander-logos.png";
 import dhananjayLogos from "./assets/dhananjay-logos.png";
 import joshLogos from "./assets/josh-logos.png";
 import justinLogos from "./assets/justin-logos.png";
-import lirysLogos from "./assets/lirys-logos.png";
 import mariaLogos from "./assets/maria-logos.png";
 import peggyLogos from "./assets/peggy-logos.png";
 import peterLogos from "./assets/peter-logos.png";
@@ -29,6 +27,7 @@ import seanLogos from "./assets/sean-logos.png";
 import deepakShutterfly from "./assets/deepak-shutterfly.png";
 import deepakEbay from "./assets/deepak-ebay.png";
 import deepakOracle from "./assets/deepak-oracle.png";
+import kaleoLogo from "./assets/kaleo-logo.png";
 import allisonPhoto from "./assets/allison.png";
 import chanderPhoto from "./assets/chander.png";
 import deepakPhoto from "./assets/deepak.png";
@@ -47,12 +46,10 @@ import seanPhoto from "./assets/sean.png";
 
 // Previous-experience logo strips. A leader without an entry shows no strip.
 const LEADER_LOGOS: Record<string, string> = {
-  allison: allisonLogos,
   chander: chanderLogos,
   dhananjay: dhananjayLogos,
   josh: joshLogos,
   justin: justinLogos,
-  lirys: lirysLogos,
   maria: mariaLogos,
   peggy: peggyLogos,
   peter: peterLogos,
@@ -70,6 +67,8 @@ const LEADER_LOGO_FILES: Record<string, { name: string; src: string; height: num
     { name: "eBay", src: deepakEbay, height: 22 },
     { name: "Oracle", src: deepakOracle, height: 13 },
   ],
+  allison: [{ name: "Kaléo", src: kaleoLogo, height: 22 }],
+  lirys: [{ name: "Kaléo", src: kaleoLogo, height: 22 }],
 };
 
 // Headshots. A leader without an entry shows a monogram in the photo slot.

@@ -349,13 +349,14 @@
 .logoFiles {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 14px;
   max-width: 100%;
 }
 
 /* One row like the design; logos shrink together when the card is narrower than 268px. */
 .logoFiles img {
   width: auto;
+  max-width: 42%;
   min-width: 0;
   flex-shrink: 1;
   object-fit: contain;
@@ -365,6 +366,7 @@
 
 .modalLogos.logoFilesLg img {
   width: auto;
+  max-width: 120px;
   display: block;
 }
 

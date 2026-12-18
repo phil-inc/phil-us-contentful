@@ -32,8 +32,9 @@ Pictures are keyed by `id` in `index.tsx`: `LEADER_PHOTOS` (headshots) and `LEAD
 
 ## Assets
 - `assets/<id>.png` — headshots for all 15 leaders, from the design export.
-- `assets/<id>-logos.png` — previous-experience logo strips for 14 leaders, cropped to the logos with a transparent background. Cards show them at their own height; the modal shows them 36px tall.
+- `assets/<id>-logos.png` — previous-experience logo strips for 12 leaders, cropped to the logos with a transparent background. Cards show them at their own height; the modal shows them 36px tall.
 - `assets/deepak-{shutterfly,ebay,oracle}.png` — Deepak's logos as separate files, sized per logo as in the design (`LEADER_LOGO_FILES`).
+- `assets/kaleo-logo.png` — the Kaléo logo as a separate file for Allison and Lirys, 22px tall as in the design (`LEADER_LOGO_FILES`). The design export's other separate logo files are damaged, so those leaders keep their strips.
 
 ## Deviation log
 
