@@ -199,6 +199,12 @@
   justify-content: center;
 }
 
+.tpTagline {
+  font-size: 14px;
+  line-height: 1.4;
+  color: #ffffff;
+}
+
 .tpBrand {
   display: flex;
   align-items: center;
@@ -313,6 +319,7 @@
   font-size: 16px;
   line-height: 1.35;
   color: var(--phil-gunmetal);
+  white-space: pre-line;
   text-wrap: pretty;
 }
 
@@ -322,6 +329,12 @@
   height: auto;
   display: block;
   margin-top: auto;
+}
+
+/* Transparent strip, shown at its own size (logos as tall as Deepak's) and shrunk only to fit the card. */
+.cardLogos.logoStrip {
+  width: auto;
+  max-width: 100%;
 }
 
 .cardFoot {
@@ -567,9 +580,12 @@
   max-width: 100%;
 }
 
+/* Strips are drawn at their own pixel size: scaling them up makes them blurry. */
 .modalLogos img {
-  width: 340px;
+  width: auto;
   max-width: 100%;
+  object-fit: contain;
+  object-position: left center;
   display: block;
 }
 
@@ -728,14 +744,6 @@
 .page a.ctaButton:hover {
   color: var(--phil-forest);
   transform: translateY(-2px);
-}
-
-.page a.ctaLink,
-.page a.ctaLink:hover {
-  font-weight: 700;
-  font-size: 15px;
-  color: #ffffff;
-  padding: 14px 8px;
 }
 
 @media (max-width: 899px) {

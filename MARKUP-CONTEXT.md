@@ -253,7 +253,8 @@ Contact page with no form — just contact info cards.
 Leadership team page. A hero with an "Outcomes Our Partners See" stats panel,
 a grid of leader cards (photo, name, title, previous-experience logos,
 LinkedIn link; a bio preview shows on hover), a bio pop-up with
-previous/next navigation, and a closing "Talk to Our Team" band. Every
+previous/next navigation, and a closing "Experience An Outcomes-Based
+Partnership" band. Every
 leader, bio, and stat is in `src/pages/leadership/_data.ts`. The old
 Contentful entry still exists but renders nowhere.
 

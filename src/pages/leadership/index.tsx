@@ -182,9 +182,9 @@ const HeroSection = () => {
           <p className={classes.heroLead}>
             PHIL began with a patient and a mission to simplify medication
             access for all. Our leaders bring deep experience across pharma,
-            healthcare technology, and strategic operations, and we’re focused
-            on one thing: helping more patients access, afford, and stay on
-            their prescribed therapies.
+            healthcare technology, and strategic operations. Together, we’re
+            focused on one thing: helping more patients access, afford, and
+            stay on their prescribed therapies.
           </p>
         </div>
 
@@ -234,6 +234,11 @@ const HeroSection = () => {
                         <span>Trustpilot</span>
                       </span>
                     </a>
+                  )}
+                  {isTrustpilot && (
+                    <em className={classes.tpTagline}>
+                      #1-Rated Pharmacy &amp; Medicine Platform in the U.S.
+                    </em>
                   )}
                 </div>
               );
@@ -307,7 +312,13 @@ const LeaderCard = ({
               ))}
             </div>
           ) : (
-            logos && <img src={logos} alt="Previous experience" className={classes.cardLogos} />
+            logos && (
+              <img
+                src={logos}
+                alt="Previous experience"
+                className={`${classes.cardLogos} ${classes.logoStrip}`}
+              />
+            )
           )}
           <div className={classes.cardFoot}>
             <a
@@ -508,19 +519,16 @@ const CtaSection = () => (
   <section className={classes.cta}>
     <div className={`xl-container ${classes.ctaInner}`}>
       <div className={classes.ctaCopy}>
-        <h2 className={classes.ctaTitle}>Talk to Our Team</h2>
+        <h2 className={classes.ctaTitle}>Experience An Outcomes-Based Partnership</h2>
         <p className={classes.ctaText}>
           See how PHIL can help your brand improve patient starts, coverage, and
-          adherence, with a team built to scale alongside you.
+          adherence, with an expert team to scale your growth.
         </p>
       </div>
       <div className={classes.ctaActions}>
         <a href="/demo/" className={classes.ctaButton}>
           <span>Book Demo</span>
           <ArrowIcon />
-        </a>
-        <a href="/careers/" className={classes.ctaLink}>
-          Join Our Team →
         </a>
       </div>
     </div>
