@@ -32,7 +32,7 @@ export const LEADERS: Leader[] = [
   {
     id: "puran",
     name: "Puran Singh",
-    title: "Co-Founder, Vice President\nEngineering",
+    title: "Co-Founder & Vice President,\nEngineering",
     bio: "Puran Singh is a Co-Founder of PHIL and leads the engineering team and artificial intelligence team powering the platform. He brings 20+ years of software engineering experience, including building consumer-scale products at Shutterfly, Intuit, and Yahoo!. He is passionate about building reliable systems that automate complex prescription workflows and give pharma partners real-time visibility to improve the patient experience.",
     linkedIn: "https://www.linkedin.com/in/narup/",
   },
