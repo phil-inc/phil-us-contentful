@@ -12,9 +12,9 @@ export const VALUES: CompanyValue[] = [
 export type CompanyStat = { value: number; suffix: string; label: string[] };
 
 export const STATS: CompanyStat[] = [
-  { value: 2, suffix: "x+", label: ["Patient Starts", "vs. Traditional Channels"] },
-  { value: 3, suffix: "x+", label: ["Refill Adherence", "vs. Traditional Channels"] },
-  { value: 3, suffix: "x+", label: ["Gross-to-Net Performance", "vs. Traditional Channels"] },
+  { value: 2, suffix: "x+", label: ["Patient Starts", "vs. Traditional Access Channels"] },
+  { value: 3, suffix: "x+", label: ["Refill Adherence", "vs. Traditional Access Channels"] },
+  { value: 3, suffix: "x+", label: ["Gross-to-Net Performance", "vs. Traditional Access Channels"] },
 ];
 
 export const TRUSTPILOT_STAT: CompanyStat = {
@@ -26,15 +26,15 @@ export const TRUSTPILOT_STAT: CompanyStat = {
 export type TeamMember = { name: string; role: string[] };
 
 export const TEAM: TeamMember[] = [
-  { name: "Deepak Thomas", role: ["Founder & Chief Executive Officer"] },
+  { name: "Deepak Thomas", role: ["Founder & Chief", "Executive Officer"] },
   { name: "Puran Singh", role: ["Co-Founder &", "VP Engineering"] },
-  { name: "Chander Viswanathan", role: ["Chief Technology & Operations Officer"] },
+  { name: "Chander Viswanathan", role: ["Chief Technology &", "Operations Officer"] },
   { name: "Sean Burkardt", role: ["Chief Financial Officer"] },
   { name: "Sahil Naik", role: ["Chief Growth Officer"] },
   { name: "Allison Bridges", role: ["SVP Client Success"] },
   { name: "Josh Zeidman", role: ["SVP Business Development"] },
   { name: "Maria Klagos", role: ["SVP People Operations"] },
-  { name: "Robert Schumaker", role: ["SVP Pharmacy Network & Wholesale Operations"] },
+  { name: "Robert Schumaker", role: ["SVP Pharmacy Network &", "Wholesale Operations"] },
   { name: "Peter Darch", role: ["SVP Business Operations"] },
   { name: "Lirys Crawford", role: ["VP HCP Engagement"] },
   { name: "Dhananjay Ramaswamy", role: ["VP Product Management"] },

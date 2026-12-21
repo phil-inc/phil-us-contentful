@@ -492,6 +492,7 @@
     linear-gradient(180deg, #FFFFFF 0%, #F4FAF9 100%);
 }
 .voicesInner { padding-block: clamp(48px, 5vw, 72px) clamp(40px, 4vw, 64px); }
+.voicesHead { text-align: center; margin-bottom: 48px; }
 .quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 20px; align-items: stretch; }
 .quote {
   background: linear-gradient(180deg, #CDEBEE 0%, #ECF7F8 55%, #FFFFFF 100%);
@@ -623,7 +624,12 @@
 
 /* ---------- Breakpoints (the design's own: 1000px and 899px) ---------- */
 @media (min-width: 1000px) {
-  .wwdGrid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .wwdGrid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto auto; }
+  /* The video row takes the story's height, so the video bottom aligns with the last story line. */
+  .story { grid-row: 1; }
+  .media { grid-row: 1 / span 2; display: grid; grid-template-rows: subgrid; row-gap: 14px; }
+  .videoBox { container-type: size; }
+  .video { width: min(100%, 100cqh * 16 / 9); }
   .pillars { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 

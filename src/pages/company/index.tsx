@@ -496,15 +496,17 @@ const WhatWeDoSection = () => {
             ))}
           </div>
           <div data-reveal="true" className={classes.media}>
-            <div className={classes.video}>
-              <iframe
-                src={`https://www.youtube.com/embed/${VIDEO_ID}?rel=0&autoplay=1&mute=1&playsinline=1`}
-                title="How the PHIL Platform Works"
-                referrerPolicy="strict-origin-when-cross-origin"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowFullScreen
-                loading="lazy"
-              />
+            <div className={classes.videoBox}>
+              <div className={classes.video}>
+                <iframe
+                  src={`https://www.youtube.com/embed/${VIDEO_ID}?rel=0&autoplay=1&mute=1&playsinline=1`}
+                  title="How the PHIL Platform Works"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                  loading="lazy"
+                />
+              </div>
             </div>
             <Compliance />
           </div>
@@ -559,6 +561,9 @@ const TestimonialsSection = () => (
   <section className={classes.voices}>
     <div className={classes.voicesBg} aria-hidden="true" />
     <div className={`xl-container ${classes.voicesInner}`}>
+      <div data-reveal="true" className={classes.voicesHead}>
+        <h2 className={classes.h2}>What Pharma, Patients, and Providers Say</h2>
+      </div>
       <div className={classes.quotes}>
         {TESTIMONIALS.map((t) => (
           <div key={t.eyebrow} data-reveal="true" className={`${classes.quote} ${t.featured ? classes.quoteFeatured : ""}`}>
@@ -677,7 +682,7 @@ const InvestorsSection = () => (
   <section className={classes.investors}>
     <div className={`xl-container ${classes.investorsInner}`}>
       <div data-reveal="true" className={classes.investorsHead}>
-        <h2 className={classes.h2}>Our Investors</h2>
+        <h2 className={classes.h2}>Select Investors</h2>
         <p className={classes.investorsLead}>
           PHIL is an established Series D company backed by leading healthcare and technology investors.
         </p>
