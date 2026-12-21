@@ -36,6 +36,7 @@ import managedByQLogo from "./assets/logos/managed-by-q.png";
 import bankOfAmericaLogo from "./assets/logos/bank-of-america.png";
 import merrillLynchLogo from "./assets/logos/merrill-lynch.png";
 import vitallyLogo from "./assets/logos/vitally.png";
+import juicedBikesLogo from "./assets/logos/juiced-bikes.png";
 import perchLogo from "./assets/logos/perch.png";
 import wayfairLogo from "./assets/logos/wayfair.png";
 import incredibleHealthLogo from "./assets/logos/incredible-health.png";
@@ -93,6 +94,7 @@ const LOGOS: Record<string, Logo> = {
   },
   "merrill-lynch": { name: "Merrill Lynch", src: merrillLynchLogo, height: 17 },
   vitally: { name: "Vitally", src: vitallyLogo, height: 18 },
+  "juiced-bikes": { name: "Juiced Bikes", src: juicedBikesLogo, height: 17 },
   perch: { name: "Perch", src: perchLogo, height: 24 },
   wayfair: { name: "Wayfair", src: wayfairLogo, height: 17 },
   "incredible-health": {
@@ -123,7 +125,7 @@ const LEADER_LOGO_SLUGS: Record<string, string[]> = {
   lirys: ["kaleo"],
   dhananjay: ["amazon", "rexam", "schlumberger"],
   peggy: ["bank-of-america", "merrill-lynch", "vitally"],
-  ryan: ["perch", "wayfair"],
+  ryan: ["juiced-bikes", "perch", "wayfair"],
   justin: ["incredible-health", "instacart"],
 };
 
