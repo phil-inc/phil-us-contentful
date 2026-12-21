@@ -22,7 +22,7 @@ The page query `CompanyLeadershipPhotos` reads the team portraits from the Conte
 ## Sections
 1. **Hero** — eyebrow "About PHIL", H1, lead, "Book Demo" → `/demo/`. Animated ring graphic (orbiting dots, ripples, breathing discs). "We Believe In" row of 4 values with hover state (bar fills up to the hovered value, number scales).
 2. **Outcomes** — green band, 4 count-up stats; the last shows the Trustpilot score with a stars link to the Trustpilot profile.
-3. **Leadership** — H2 "Meet the Team Behind the Mission", team carousel (auto-drifts on a loop on wide screens, pauses on hover; arrows on ≤899px), "Meet Our Leadership Team" → `/leadership/`.
+3. **Leadership** — H2 "Meet the Team Behind the Mission", team carousel (starts on the first member and auto-drifts on a loop once in view on wide screens, pauses on hover; arrows on ≤899px), "Meet Our Leadership Team" → `/leadership/`.
 4. **What We Do** — H2, Problem / Mission / Platform story, YouTube `UUaMXEu4fII` (muted autoplay; on ≥1000px its bottom aligns with the end of the story column), compliance text + SOC / HIPAA / LegitScript badges, Access / Affordability / Adherence cards joined by animated dashed connectors to a "Powering Every Step" bar, "See How It Works" → `/approach/`.
 5. **Testimonials** — H2 "What Pharma, Patients, and Providers Say", pharma (featured green card), patient, provider quotes; Trustpilot widget below.
 6. **Life at PHIL** — tile grid of photo circles and brand-colour dots, copy, "Explore Open Roles" → `/careers/`.

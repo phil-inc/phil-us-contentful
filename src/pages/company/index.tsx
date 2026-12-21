@@ -308,11 +308,19 @@ const LeadershipSection = ({ photos }: { photos: Record<string, IGatsbyImageData
 
   // Wide screens: the track drifts left on a loop (a cloned set follows the real one) and pauses on hover.
   // Narrow screens: no drift; the arrows page through it.
+  // The drift starts when the track first comes into view, so the visitor always sees the first member first.
   useEffect(() => {
     const el = trackRef.current;
     if (!el || prefersReducedMotion()) return;
     const narrow = window.matchMedia("(max-width: 899px)");
     let raf = 0;
+    const io = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      io.disconnect();
+      el.scrollLeft = 0;
+      pos.current = 0;
+      raf = requestAnimationFrame(tick);
+    });
     const tick = () => {
       raf = requestAnimationFrame(tick);
       const clone = el.querySelector<HTMLElement>("[data-clone]");
@@ -324,8 +332,11 @@ const LeadershipSection = ({ photos }: { photos: Record<string, IGatsbyImageData
       if (loopW && pos.current >= loopW) pos.current -= loopW;
       el.scrollLeft = pos.current;
     };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      cancelAnimationFrame(raf);
+    };
   }, []);
 
   const page = (dir: number) => {

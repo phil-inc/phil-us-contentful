@@ -647,6 +647,8 @@
 
 @media (min-width: 900px) {
   .lifeTiles { margin-left: calc(-1 * clamp(20px, 6vw, 100px)); }
+  .stats { justify-content: space-between; }
+  .stat, .statWide { flex: 0 1 auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {
