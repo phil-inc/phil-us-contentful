@@ -34,8 +34,16 @@ src/pages/
 - Decorative orb backgrounds (CSS pseudo-elements)
 - Draw animation on underline SVG
 
-### 2. Outcomes Banner
-- Shared `OutcomesBanner` component (`src/components/common/OutcomesBanner/`), also on `/solution/hub/` and `/approach/`. See its `SPEC.md` for stats, Trustpilot widget and breakpoints.
+### 2. Outcomes Banner (full-width, dark bg)
+- Heading: "Helping Pharma Brands Grow"
+- 4 stats with count-up animation (IntersectionObserver triggered):
+  - 2X+ Patient Starts
+  - 3X+ Refill Adherence
+  - 3X+ Gross-to-Net Performance
+  - 4.9/5.0 Patient Satisfaction Score
+- Trustpilot widget embed (real, using business unit ID `60e5837e95cb800001e58b14`)
+- Tagline under the widget: "#1-Rated Pharmacy & Medicine Platform in the U.S."
+- Home keeps this page-local layout. The shared `OutcomesBanner` card is used on `/solution/hub/` and `/approach/` only.
 
 ### 3. Solution Carousel (tabbed)
 - Heading + subtitle
@@ -79,7 +87,7 @@ src/pages/
 |---|---|---|
 | Layout | Reuse | Shared header/footer |
 | Hero section | New | Inline in page or extracted component |
-| Outcomes banner | Reuse | Shared `components/common/OutcomesBanner` |
+| Outcomes banner | New | Count-up animation hook |
 | Solution carousel | New | Tab state + card transitions |
 | Voices / testimonials | New | Auto-rotating quotes with timer |
 | Insights cards | New | Horizontal scroll track |
@@ -103,7 +111,7 @@ All new components are page-specific, built inline or in `src/pages/home/compone
 | > 1100px | Full desktop layout |
 | ≤ 1100px | Navigation collapses, grids adjust |
 | ≤ 1000px | Solution cards stack, voices grid → single column |
-| ≤ 900px | Hero stacks vertically |
+| ≤ 900px | Hero stacks vertically, outcomes 2-col → 1-col |
 | ≤ 800px | Container padding reduces, text sizes scale down |
 
 ## SEO
@@ -130,7 +138,14 @@ All new components are page-specific, built inline or in `src/pages/home/compone
 
 ## Trustpilot Integration
 
-The only Trustpilot widget on the page is inside the shared `OutcomesBanner`, which loads the bootstrap script itself.
+Embed using standard Trustpilot widget script. Data attributes from design:
+- `data-locale="en-US"`
+- `data-template-id="5419b6ffb0d04a076446a9af"`
+- `data-businessunit-id="60e5837e95cb800001e58b14"`
+- `data-token="825768d4-bb04-42e7-84a3-df76f9202ad6"`
+- `data-theme="dark"`
+
+Load Trustpilot bootstrap script in Head or via useEffect.
 
 ## Risks / Notes
 

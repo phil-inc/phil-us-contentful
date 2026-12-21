@@ -62,9 +62,9 @@ This applies to every hub listed below — `/press/`, `/resources/`,
 ### Home — `/`
 Landing page. Hero headline ("The Simple Path to Affordable Medication
 Access") with three audience chips linking to Pharma, Patients, Providers.
-Below: the shared outcomes banner (Patient Starts, Refill Adherence,
+Below: an outcomes stat banner (Patient Starts, Refill Adherence,
 Gross-to-Net Performance, Patient Satisfaction rating) with a Trustpilot
-widget — same banner on `/solution/hub/` and `/approach/`, a tabbed "Our Solution"
+widget, a tabbed "Our Solution"
 carousel (Digital Access / PA & Coverage / Dispense Network / Data &
 Insights), a rotating testimonials section (Pharma / Patients / Providers
 quotes), an insights/resources card strip (Pharma DTP Research — marked

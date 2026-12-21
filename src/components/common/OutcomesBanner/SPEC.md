@@ -1,7 +1,7 @@
 # OutcomesBanner — SPEC
 
 ## Scope
-Shared component. Replaces the outcomes banner on Home (`/`) and the stat band card on `/solution/hub/`, and is added to `/approach/` after the hero.
+Shared component. Replaces the stat band card on `/solution/hub/`, and is added to `/approach/` after the hero. Home (`/`) keeps its own full-width outcomes banner with the same figures.
 
 ## Content
 Hardcoded in `OutcomesBanner.tsx` (same on every page):

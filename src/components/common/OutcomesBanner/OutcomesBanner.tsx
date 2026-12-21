@@ -16,8 +16,7 @@ const MULTIPLIER_STATS = [
  * The PHIL outcomes banner: three "x+" multipliers and the Trustpilot patient
  * satisfaction score on a white card over a green band. The figures count up
  * once when the banner scrolls into view, or show at once for reduced motion.
- * Shared by Home, /solution/hub/ and
- * /approach/.
+ * Shared by /solution/hub/ and /approach/.
  */
 const OutcomesBanner: React.FC = () => {
   const rootRef = useRef<HTMLElement>(null);
