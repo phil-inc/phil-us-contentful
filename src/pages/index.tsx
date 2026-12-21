@@ -297,7 +297,7 @@ function OutcomesBanner() {
                 </div>
               )}
               {i === OUTCOMES.stats.length - 1 && (
-                <div className={classes.outcomeLabel}>{OUTCOMES.tagline}</div>
+                <div className={`${classes.outcomeLabel} ${classes.outcomeTagline}`}>{OUTCOMES.tagline}</div>
               )}
             </div>
           ))}
