@@ -632,8 +632,9 @@
 
 .scope .stat-bar {
   position: relative; z-index: 0;
-  background: linear-gradient(135deg, #00615E 0%, #00827E 50%, #5ABEA4 100%);
-  padding: 100px 0 134px;
+  /* Same gradient as the OutcomesBanner band below, so the two read as one section. */
+  background: linear-gradient(100deg, #046e69 0%, #00827e 45%, #1d9b8a 75%, #4db596 100%);
+  padding: 100px 0 0;
 }
 
 .scope .stat-bar .xl-container { position: relative; z-index: 1; }
@@ -643,59 +644,6 @@
 .scope .stat-bar-head h2 { color: var(--phil-pure); }
 
 .scope .stat-bar-head .lead { color: rgba(255, 255, 255, 0.92); }
-
-.scope .stat-banner {
-  position: relative; z-index: 3; margin-top: -110px;
-  background: var(--phil-pure); border: 1px solid var(--phil-base); border-radius: 24px;
-  box-shadow: 0 30px 70px -28px rgba(0, 75, 72, 0.32), 0 8px 24px -12px rgba(0, 75, 72, 0.14);
-  display: grid; grid-template-columns: repeat(5, 1fr); align-items: start;
-  padding: 44px 24px;
-}
-
-.scope .stat-item {
-  display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
-  gap: 10px; text-align: center; padding: 6px 24px; position: relative;
-}
-
-.scope .stat-item + .stat-item::before {
-  content: ""; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
-  width: 1px; height: 64px; background: var(--phil-base);
-}
-
-.scope .stat-item .stat-num {
-  font-family: var(--font-display); font-weight: 700; font-size: 52px; line-height: 0.95;
-  letter-spacing: -0.03em; margin: 0; color: var(--phil-foliage); font-variant-numeric: tabular-nums;
-}
-
-.scope .stat-item .stat-label {
-  font-family: var(--font-body); font-weight: 700; font-size: 15.5px; line-height: 1.35;
-  margin: 0; color: var(--phil-gunmetal);
-}
-
-.scope .stat-item .stat-vs {
-  display: block; font-weight: 400; font-size: 15.5px; line-height: 1.35;
-  margin-top: 4px; color: var(--phil-gunmetal); letter-spacing: 0;
-}
-
-.scope .stat-trustpilot { margin-top: 2px; width: 100%; line-height: 0; transform: scale(0.85); transform-origin: center top; }
-
-@media (max-width: $phil-breakpoint-md) {
-
-  .scope .stat-banner { grid-template-columns: repeat(3, 1fr); row-gap: 40px; padding: 40px 16px;  margin-top: -65px;}
-  .scope .stat-item:nth-child(3n+1)::before { display: none; }
-
-}
-
-@media (max-width: $phil-breakpoint-xs) {
-
-  .scope .stat-banner { grid-template-columns: repeat(2, 1fr); }
-  .scope .stat-item:nth-child(3n+1)::before { display: block; }
-  .scope .stat-item:nth-child(odd)::before { display: none; }
-  .scope .stat-item:last-child { grid-column: 1 / -1; }
-  .scope .stat-item .stat-num { font-size: 42px; }
-
-}
-
 
 /* =============================================================
    SECTION 3 — PHIL Pillars (4 gradient cards)
@@ -2864,7 +2812,7 @@
   .scope section.band { padding: 28px 0; }
   .scope section.band.video-band-section { padding: 51px 0; }
   .scope .hero { padding: 62px 0 65px; }
-  .scope .stat-bar { padding: 65px 0 87px; }
+  .scope .stat-bar { padding: 65px 0 0; }
   .scope #data, .scope #support { padding-bottom: 50px; }
   .scope section.band.roi-band { padding: 34px 0 65px; }
   .scope .reviews-head { margin-top: 68px; }
@@ -2875,7 +2823,7 @@
   .scope section.band { padding: 18px 0; }
   .scope section.band.video-band-section { padding: 50px 0; }
   .scope .hero { padding: 48px 0 50px; }
-  .scope .stat-bar { padding: 50px 0 67px; }
+  .scope .stat-bar { padding: 50px 0 0; }
   .scope #data, .scope #support { padding-bottom: 40px; }
   .scope section.band.roi-band { padding: 28px 0 50px; }
   .scope .reviews-head { margin-top: 52px; }
@@ -2904,7 +2852,7 @@
   .scope section.band { padding: 36px 0; }
   .scope section.band.video-band-section { padding: 44px 0; }
   .scope .hero { padding: 40px 0 44px; }
-  .scope .stat-bar { padding: 44px 0 60px; }
+  .scope .stat-bar { padding: 44px 0 0; }
   .scope #data, .scope #support { padding-bottom: 32px; }
   .scope section.band.roi-band { padding: 20px 0 44px;}
   .scope .reviews-head { margin-top: 46px; }

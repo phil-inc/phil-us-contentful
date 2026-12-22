@@ -13,7 +13,7 @@ export const SupportSection: React.FC = () => (
       <article className="support-tile patients">
         <div className="st-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" /></svg></div>
         <h3>Patient Support Team</h3>
-        <p className="st-desc">Provides hands-on assistance throughout the entire medication access journey, offering live support via phone and email to help patients navigate coverage options, address questions, and stay informed about their prescriptions, improving patient education, trust, and satisfaction.</p>
+        <p className="st-desc">We combine dedicated human support with thoughtful AI assistance to ensure every patient has the support and guidance they need at every step in the access journey, anytime and anywhere they need it. Our support function handles complex questions configured around each brand, so patients always have access to quick, reliable support.</p>
       </article>
       <div className="support-connector" aria-hidden="true">
         <span className="sc-line left"></span>
@@ -29,7 +29,7 @@ export const SupportSection: React.FC = () => (
       <article className="support-tile providers">
         <div className="st-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3h6v3H9z" /><path d="M5 6h14v15H5z" /><path d="M12 11v6M9 14h6" /></svg></div>
         <h3>HCP Engagement Team</h3>
-        <p className="st-desc">Supports healthcare providers by simplifying the prescription process through proactive outreach, tailored communication, and clear education on program workflows, reducing administrative burden and strengthening office relationships by meeting each provider's unique needs.</p>
+        <p className="st-desc">We have a specialist HCP support team that helps address prescriber questions, as well as conduct proactive outreach, tailored communication, and clear education on program workflows. Our team is readily available to support providers and office staff to ensure patients have timely, affordable access to their prescribed therapies.</p>
       </article>
     </div>
 

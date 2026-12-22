@@ -124,10 +124,10 @@ describe("GenerateMainPages — solution slug guards", () => {
       makeNode("solution"),
       makeNode("solution/direct"),
       makeNode("careers", "Careers"),
-      makeNode("company", "Company"),
+      makeNode("unguarded-page", "Unguarded Page"),
     ]);
 
-    expect(created).toEqual(["careers", "company"]);
+    expect(created).toEqual(["careers", "unguarded-page"]);
   });
 
   test("a similar slug is not caught by the guards", async () => {

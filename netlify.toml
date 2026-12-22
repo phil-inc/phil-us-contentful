@@ -191,6 +191,12 @@ to = "https://phil.us/"
 status = 302
 force = true
 
+[[redirects]]
+from = "/pp-chatbot/*"
+to = "https://di86v9bfrq7eo.cloudfront.net/pp-chatbot/:splat"
+status = 200
+force = true
+
 #
 # END - Domain level redirections
 #

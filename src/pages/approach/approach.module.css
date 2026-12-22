@@ -346,6 +346,7 @@
   display: flex;
   justify-content: center;
   margin-top: 80px;
+  padding-bottom: 64px;
 }
 
 /* =============================================================
@@ -353,11 +354,8 @@
    ============================================================= */
 .journey {
   position: relative;
-  background:
-    radial-gradient(ellipse 60% 40% at 0% 0%, rgba(0, 130, 126, 0.06), transparent 70%),
-    radial-gradient(ellipse 60% 40% at 100% 0%, rgba(0, 130, 126, 0.06), transparent 70%),
-    var(--phil-pure);
-  padding: 70px 0 100px;
+  background: var(--phil-pure);
+  padding: 16px 0 100px;
 }
 
 .solVideo {
@@ -1736,7 +1734,7 @@
   .impactCardH3 { font-size: 22px; }
   .impactCardP { font-size: 14px; }
 
-  .journey { padding: 60px 0; }
+  .journey { padding: 16px 0 60px; }
   .journeyStepper { grid-template-columns: repeat(4, 1fr); gap: 8px; row-gap: 16px; padding-top: 0; }
   .journeyStepper::before { display: none; }
   .journeyStepper::after { display: none; }
@@ -1775,7 +1773,7 @@
 
   .finalCta { padding: 40px 20px 48px; }
   .finalCtaH2 { font-size: 32px; }
-  .heroFoot { margin-top: 40px; }
+  .heroFoot { margin-top: 40px; padding-bottom: 40px; }
   /* .bandProof {
     padding: 100px 0 20px;
 } */
@@ -1802,6 +1800,6 @@
   .roiBanner { padding: 26px 20px; }
   .finalCtaH2 { font-size: 28px; }
   .journey {
-  padding: 40px 0 40px;
+  padding: 16px 0 40px;
 }
 }

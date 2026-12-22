@@ -324,7 +324,7 @@
 .outcomes {
   width: 100%;
   border-radius: 0;
-  padding: 100px 0;
+  padding: 85px 0;
   background: linear-gradient(115deg, #00615E 0%, #00615E 30%, #007471 65%, #00827E 100%);
   color: #FFFFFF;
   position: relative;
@@ -379,7 +379,7 @@
 
 .outcomesGrid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr) auto;
   gap: 0;
   align-items: stretch;
 }
@@ -425,9 +425,13 @@
 }
 
 .trustpilot {
-  margin-top: 10px;
+  margin-top: 4px;
   margin-left: -4px;
   text-align: left;
+}
+
+.outcomeTagline {
+  margin-top: 6px;
 }
 
 .trustpilot a {
@@ -2393,6 +2397,11 @@
 /* Media queries (grouped at end of file, in original relative order)   */
 /* ==================================================================== */
 
+@media (min-width: 1101px) {
+  .outcomeTagline { white-space: nowrap; }
+}
+
+
 @media (min-width: 1680px) {
   .container,
   .outcomesInner { max-width: 1536px !important; }
@@ -2434,7 +2443,7 @@
     gap: 14px;
   }
 
-  .outcomes { padding: 50px 0 50px;}
+  .outcomes { padding: 43px 0 43px;}
   .outcomesGrid { grid-template-columns: repeat(2, 1fr); gap: 32px 0; }
   .outcomesHead { padding-left: 16px; }
   .ctaCenter {
@@ -2526,7 +2535,7 @@
 
 @media (max-width: 480px) {
     .hero { padding: 40px 0 44px; }
-    .outcomes { padding: 36px 0 36px;}
+    .outcomes { padding: 31px 0 31px;}
     .heroSub {margin: 0 auto;}
     .reimagine { padding: 40px 0 0px; }
     .insights {

@@ -44,10 +44,11 @@ export const OUTCOMES = {
   heading: "Helping Pharma Brands Grow",
   stats: [
     { value: 2, suffix: "X+", label: "Patient Starts", sublabel: "vs. Traditional Channels" },
-    { value: 2, suffix: "X+", label: "Covered Dispenses", sublabel: "vs. Traditional Channels" },
     { value: 3, suffix: "X+", label: "Refill Adherence", sublabel: "vs. Traditional Channels" },
+    { value: 3, suffix: "X+", label: "Gross-to-Net Performance", sublabel: "vs. Traditional Channels" },
     { value: TRUSTPILOT_SCORE, decimals: 1, suffix: "/5.0", label: "Patient Satisfaction Score" },
   ],
+  tagline: "#1-Rated Pharmacy & Medicine Platform in the U.S.",
   trustpilot: {
     locale: "en-US",
     templateId: "5419b6ffb0d04a076446a9af",
