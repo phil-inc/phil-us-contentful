@@ -30,3 +30,7 @@ test("builds nothing from the retired partners page, and still builds the others
 test("builds nothing from the company page, which src/pages/company/ serves", async () => {
   expect(await createdPaths([page("company"), page("careers")])).toEqual(["careers"]);
 });
+
+test("builds nothing from the leadership page, which the static page serves", async () => {
+  expect(await createdPaths([page("leadership"), page("careers")])).toEqual(["careers"]);
+});

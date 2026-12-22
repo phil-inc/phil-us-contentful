@@ -260,6 +260,15 @@ Contact page with no form — just contact info cards.
 - **`/contact/hcp-support/`** — HCP-specific support contact form (separate
   HubSpot embed from the general one above).
 
+### Leadership — `/leadership/`
+Leadership team page. A hero with an "Outcomes Our Partners See" stats panel,
+a grid of leader cards (photo, name, title, previous-experience logos,
+LinkedIn link; a bio preview shows on hover), a bio pop-up with
+previous/next navigation, and a closing "Experience An Outcomes-Based
+Partnership" band. Every
+leader, bio, and stat is in `src/pages/leadership/_data.ts`. The old
+Contentful entry still exists but renders nowhere.
+
 ### Consumer Annex — `/annex/`
 Legal page hosting three consumer health-data/privacy annexes (Annex A, B,
 C) plus a link that reopens the cookie consent banner. Includes a detailed
@@ -311,8 +320,6 @@ Say the page isn't covered here and ask, rather than guessing.
 
 The Contentful pages are:
 
-- **`/leadership/`** — Leadership team page (exec bios and photos), same nav
-  group as above.
 - **`/careers/`** — the page **shell/design**: headline, layout, and the copy
   around the job listings. The listings themselves are Ashby — see the section
   below.
