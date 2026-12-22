@@ -631,6 +631,9 @@
   .videoBox { container-type: size; }
   .video { width: min(100%, 100cqh * 16 / 9); }
   .pillars { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  /* All investor logos sit on one line; they shrink instead of wrapping. */
+  .logos { flex-wrap: nowrap; max-width: none; gap: clamp(24px, 3vw, 48px); }
+  .logo { flex: 0 1 auto; min-width: 0; max-width: 200px; }
 }
 
 @media (max-width: 899px) {
