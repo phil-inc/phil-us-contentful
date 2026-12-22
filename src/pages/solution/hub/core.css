@@ -646,6 +646,13 @@
 
 .scope .stat-bar-head .lead { color: rgba(255, 255, 255, 0.92); }
 
+/* Phones: the bar is tall, so the angled gradient on the bar and on the banner band meet at a visible seam.
+   A horizontal gradient has the same colour at each x on both, so they read as one gradient. */
+@media (max-width: $phil-breakpoint-xs) {
+  .scope .stat-section { --outcomes-band-background: linear-gradient(90deg, #046e69 0%, #00827e 45%, #1d9b8a 75%, #4db596 100%); }
+  .scope .stat-bar { background: var(--outcomes-band-background); }
+}
+
 /* =============================================================
    SECTION 3 — PHIL Pillars (4 gradient cards)
    ============================================================= */

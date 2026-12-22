@@ -795,6 +795,12 @@
     gap: 28px 16px;
   }
 
+  /* A half-width column is too narrow for the stars and the brand on one line. */
+  .page a.trustpilot {
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+
   .team {
     padding-bottom: 64px;
   }

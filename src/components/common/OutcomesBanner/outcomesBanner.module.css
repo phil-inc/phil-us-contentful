@@ -10,7 +10,8 @@
   right: 0;
   top: 0;
   height: 44%;
-  background: linear-gradient(100deg, #046e69 0%, #00827e 45%, #1d9b8a 75%, #4db596 100%);
+  /* A page can set this to match a gradient above the banner. */
+  background: var(--outcomes-band-background, linear-gradient(100deg, #046e69 0%, #00827e 45%, #1d9b8a 75%, #4db596 100%));
 }
 
 .card {

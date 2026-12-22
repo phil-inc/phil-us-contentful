@@ -14,6 +14,9 @@ Hardcoded in `OutcomesBanner.tsx` (same on every page):
 - The real figures are in `VisuallyHidden` text; the animated digits are `aria-hidden` and `data-llms-skip`.
 - Trustpilot: appends the bootstrap script if no page has, then calls `loadFromElement` on its own widget when `window.Trustpilot` is ready, and sets `data-initialized` so page loaders skip it.
 
+## Styling hook
+- `--outcomes-band-background` overrides the green band behind the top of the card. `/solution/hub/` sets it on phones to match its head bar.
+
 ## Responsive
 - Desktop: 4 columns (1 / 1 / 1.25 / 1.45 fr) with vertical dividers.
 - ≤ `$phil-breakpoint-lg`: 2 columns (2x2). ≤ `$phil-breakpoint-xs`: still 2x2, with smaller figures, tighter padding and wrapping labels.
