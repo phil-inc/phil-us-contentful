@@ -24,5 +24,5 @@ const page = (slug: string): ContentfulNode => ({ slug, id: `${slug}-page`, titl
 test("builds nothing from the retired partners page, and still builds the others", async () => {
   const sibling = "partners-in-patient-access-drive-value-for-your-biopharma-clients-with";
 
-  expect(await createdPaths([page("partners"), page(sibling), page("careers")])).toEqual([sibling, "careers"]);
+  expect(await createdPaths([page("partners"), page(sibling), page("leadership")])).toEqual([sibling, "leadership"]);
 });

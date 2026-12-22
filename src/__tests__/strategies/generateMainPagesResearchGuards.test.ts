@@ -23,5 +23,5 @@ const createdPaths = async (nodes: ContentfulNode[]): Promise<string[]> => {
 const page = (slug: string): ContentfulNode => ({ slug, id: `${slug}-page`, title: slug, sections: [] });
 
 test("builds nothing from the retired dtp-research and hcp-research pages, and still builds the others", async () => {
-  expect(await createdPaths([page("dtp-research"), page("hcp-research"), page("careers")])).toEqual(["careers"]);
+  expect(await createdPaths([page("dtp-research"), page("hcp-research"), page("leadership")])).toEqual(["leadership"]);
 });

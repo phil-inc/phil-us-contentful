@@ -33,7 +33,7 @@ test("builds no listing pages from the News & Insights page, and still builds th
       { id: "releases", header: "Press Releases", references: [{ id: "release-1" }] },
     ],
   };
-  const careers: ContentfulNode = { slug: "careers", id: "careers-page", title: "Careers", sections: [] };
+  const leadership: ContentfulNode = { slug: "leadership", id: "leadership-page", title: "Leadership", sections: [] };
 
-  expect(await createdPaths([insights, careers])).toEqual(["careers"]);
+  expect(await createdPaths([insights, leadership])).toEqual(["leadership"]);
 });
