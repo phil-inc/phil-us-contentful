@@ -23,6 +23,7 @@ New page at `/approach`.
 
 ## Sections (in order)
 1. Hero — headline + 3 gradient challenge/solution columns (Access, Affordability, Adherence)
+1a. Outcomes — shared `OutcomesBanner` (`src/components/common/OutcomesBanner/`)
 2. Patient Journey — 7-step interactive stepper with expandable detail panels
 3. Our Solutions — Stacked cards: PHIL Digital Hub (4 pillars) + nested PHIL Direct-to-Patient
 4. Satisfaction Proof — Real Trustpilot widget + 3 HCP testimonial cards

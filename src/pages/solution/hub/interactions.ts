@@ -571,42 +571,6 @@ export function attachSolutionCoreInteractions(): () => void {
     requestAnimationFrame(fit); setTimeout(fit, 300);
   })();
 
-  // ---- Section 2: Where Brands Win — count-up on scroll ----
-  (function(){
-    var banner = document.getElementById('statBanner');
-    if (!banner) return;
-    var nums = Array.prototype.slice.call(banner.querySelectorAll('.stat-num'));
-    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    function fmt(val, decimals){ return decimals > 0 ? val.toFixed(decimals) : String(Math.round(val)); }
-    function run(){
-      nums.forEach(function(el){
-        var target = parseFloat(el.getAttribute('data-target'));
-        var decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
-        var prefix = el.getAttribute('data-prefix') || '';
-        var suffix = el.getAttribute('data-suffix') || '';
-        if (reduce) { el.textContent = prefix + fmt(target, decimals) + suffix; return; }
-        var dur = 2800, start = null;
-        function frame(ts){
-          if (start === null) start = ts;
-          var p = Math.min((ts - start) / dur, 1);
-          var eased = 1 - Math.pow(1 - p, 3); // easeOutCubic
-          el.textContent = prefix + fmt(target * eased, decimals) + suffix;
-          if (p < 1) requestAnimationFrame(frame);
-          else el.textContent = prefix + fmt(target, decimals) + suffix;
-        }
-        requestAnimationFrame(frame);
-      });
-    }
-    var done = false;
-    if ('IntersectionObserver' in window) {
-      var io = new IntersectionObserver(function(entries){
-        entries.forEach(function(e){
-          if (e.isIntersecting && !done) { done = true; run(); io.disconnect(); }
-        });
-      }, { threshold: 0.4 });
-      io.observe(banner);
-    } else { run(); }
-  })();
 
   // ---- Section 6: Data & Insights — pill carousel + count-up ----
   (function(){

@@ -1,0 +1,138 @@
+.section {
+  position: relative;
+  font-family: "Lato", sans-serif;
+  padding: 40px 24px 64px;
+}
+
+.band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 44%;
+  background: linear-gradient(100deg, #046e69 0%, #00827e 45%, #1d9b8a 75%, #4db596 100%);
+}
+
+.card {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 28px;
+  box-shadow: 0 24px 48px -12px rgba(10, 10, 10, 0.14), 0 2px 6px rgba(10, 10, 10, 0.05);
+  padding: 64px 32px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1.45fr);
+  row-gap: 56px;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 20px;
+  border-right: 1px solid #d7dcdc;
+}
+
+.item:nth-child(4n) {
+  border-right: none;
+}
+
+.num {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1.05;
+  background: linear-gradient(135deg, #00605c 0%, #00827e 45%, #4db596 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  font-family: "Raleway", sans-serif;
+  font-weight: 800;
+  font-size: 68px;
+}
+
+.numScore {
+  align-items: baseline;
+}
+
+.digits {
+  font-variant-numeric: tabular-nums;
+}
+
+.plus {
+  font-size: 40px;
+}
+
+.label {
+  margin-top: 20px;
+  font-size: 19px;
+  font-weight: 700;
+  color: #333;
+  white-space: nowrap;
+}
+
+.sublabel {
+  margin-top: 8px;
+  font-size: 17px;
+  color: #555;
+}
+
+.trustpilot {
+  margin-top: 10px;
+  min-height: 24px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.trustpilot a {
+  color: #00827e;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.tagline {
+  margin-top: 6px;
+  font-size: 14px;
+  font-style: italic;
+  color: #555;
+  white-space: nowrap;
+}
+
+@media (max-width: $phil-breakpoint-lg) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .item:nth-child(4n) {
+    border-right: 1px solid #d7dcdc;
+  }
+
+  .item:nth-child(2n) {
+    border-right: none;
+  }
+
+  .num {
+    font-size: 64px;
+  }
+}
+
+@media (max-width: $phil-breakpoint-xs) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .item,
+  .item:nth-child(4n) {
+    border-right: none;
+  }
+
+  .num {
+    font-size: 56px;
+  }
+}
