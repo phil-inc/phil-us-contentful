@@ -22,7 +22,8 @@ const getCareerListing = async (request: Request) => {
 	}
 
 	const allowedOrigins = Deno.env.get('ALLOWED_ORIGINS')?.split(',') || [];
-	if (!allowedOrigins.includes(origin)) {
+	const isDeployPreview = /^https:\/\/deploy-preview-\d+--phil-us\.netlify\.app$/.test(origin);
+	if (!allowedOrigins.includes(origin) && !isDeployPreview) {
 		return new Response(JSON.stringify({error: 'Not allowed'}), {
 			status: 403,
 			headers: {
@@ -54,6 +55,8 @@ const getCareerListing = async (request: Request) => {
 			status: 200,
 			headers: {
 				'cache-control': 'public, s-maxage=120',
+				'Netlify-Vary': 'header=Origin',
+				Vary: 'Origin',
 				'Content-Type': 'application/json',
 				'Access-Control-Allow-Origin': origin,
 			},
