@@ -632,8 +632,9 @@
 
 .scope .stat-bar {
   position: relative; z-index: 0;
-  background: linear-gradient(135deg, #00615E 0%, #00827E 50%, #5ABEA4 100%);
-  padding: 100px 0 134px;
+  /* Same gradient as the OutcomesBanner band below, so the two read as one section. */
+  background: linear-gradient(100deg, #046e69 0%, #00827e 45%, #1d9b8a 75%, #4db596 100%);
+  padding: 100px 0 0;
 }
 
 .scope .stat-bar .xl-container { position: relative; z-index: 1; }
@@ -2811,7 +2812,7 @@
   .scope section.band { padding: 28px 0; }
   .scope section.band.video-band-section { padding: 51px 0; }
   .scope .hero { padding: 62px 0 65px; }
-  .scope .stat-bar { padding: 65px 0 87px; }
+  .scope .stat-bar { padding: 65px 0 0; }
   .scope #data, .scope #support { padding-bottom: 50px; }
   .scope section.band.roi-band { padding: 34px 0 65px; }
   .scope .reviews-head { margin-top: 68px; }
@@ -2822,7 +2823,7 @@
   .scope section.band { padding: 18px 0; }
   .scope section.band.video-band-section { padding: 50px 0; }
   .scope .hero { padding: 48px 0 50px; }
-  .scope .stat-bar { padding: 50px 0 67px; }
+  .scope .stat-bar { padding: 50px 0 0; }
   .scope #data, .scope #support { padding-bottom: 40px; }
   .scope section.band.roi-band { padding: 28px 0 50px; }
   .scope .reviews-head { margin-top: 52px; }
@@ -2851,7 +2852,7 @@
   .scope section.band { padding: 36px 0; }
   .scope section.band.video-band-section { padding: 44px 0; }
   .scope .hero { padding: 40px 0 44px; }
-  .scope .stat-bar { padding: 44px 0 60px; }
+  .scope .stat-bar { padding: 44px 0 0; }
   .scope #data, .scope #support { padding-bottom: 32px; }
   .scope section.band.roi-band { padding: 20px 0 44px;}
   .scope .reviews-head { margin-top: 46px; }
