@@ -16,7 +16,7 @@ Hardcoded in `OutcomesBanner.tsx` (same on every page):
 
 ## Responsive
 - Desktop: 4 columns (1 / 1 / 1.25 / 1.45 fr) with vertical dividers.
-- ≤ `$phil-breakpoint-lg`: 2 columns. ≤ `$phil-breakpoint-xs`: 1 column, no dividers.
+- ≤ `$phil-breakpoint-lg`: 2 columns (2x2). ≤ `$phil-breakpoint-xs`: still 2x2, with smaller figures, tighter padding and wrapping labels.
 
 ## Deviation Log
 

@@ -28,7 +28,7 @@ Pictures are keyed by `id` in `index.tsx`: `LEADER_PHOTOS` (headshots) and `LEAD
 
 ## Responsive
 - Team grid: 4 columns, 3 below 1000px, 2 below 760px, 1 below 560px (photo left, details right, logos 0.9x); gap 14px below 720px.
-- Below 720px: no hover preview, full-screen modal with a 4:3 photo, tighter hero and CTA padding.
+- Below 720px: no hover preview, full-screen modal with the whole square photo (up to 320px wide), tighter hero and CTA padding.
 
 ## Assets
 - `assets/<id>.png` — headshots for all 15 leaders, from the design export.

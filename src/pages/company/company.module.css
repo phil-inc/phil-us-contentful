@@ -642,10 +642,20 @@
   .teamTrack { scroll-snap-type: x mandatory; }
   .member { scroll-snap-align: start; }
   .member[aria-hidden="true"] { display: none; }
+  .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; }
   .tpNote .nowrap { white-space: normal; }
   .media { padding-top: 16px; }
   .lifeNarrowEyebrow { display: block; }
   .lifeWideEyebrow { display: none; }
+}
+
+/* Phones: the team carousel shows exactly two full members between smaller arrows. */
+@media (max-width: 599px) {
+  .teamRow { gap: 4px; }
+  .teamArrow { width: 36px; height: 36px; font-size: 16px; }
+  .member { flex-basis: calc((100% - 20px) / 2); }
+  .memberName { font-size: 15px; }
+  .memberRole { font-size: 12px; }
 }
 
 @media (min-width: 900px) {

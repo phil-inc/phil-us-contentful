@@ -639,7 +639,8 @@
 
 .scope .stat-bar .xl-container { position: relative; z-index: 1; }
 
-.scope .stat-bar-head { margin: 0 auto; }
+/* Beats the mobile .section-head margin: a bottom margin here collapses out of the bar as a white gap. */
+.scope .stat-bar .stat-bar-head { margin: 0 auto; }
 
 .scope .stat-bar-head h2 { color: var(--phil-pure); }
 

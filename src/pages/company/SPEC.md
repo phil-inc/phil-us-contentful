@@ -35,7 +35,7 @@ The page query `CompanyLeadershipPhotos` reads the team portraits from the Conte
 - All motion is off under `prefers-reduced-motion: reduce`.
 
 ## Responsive
-Design breakpoints: ≥1000px two-column What We Do grid and 3-up cards; ≤899px small hero ring above the copy, team arrows, no carousel drift, side connectors gain middle ticks.
+Design breakpoints: ≥1000px two-column What We Do grid and 3-up cards; ≤899px small hero ring above the copy, team arrows, no carousel drift, outcomes stats in a 2x2 grid, side connectors gain middle ticks; ≤599px the team carousel shows two full members between smaller arrows.
 
 ## Assets
 - `assets/hero-mark.png` — PHIL mark in the hero ring centre

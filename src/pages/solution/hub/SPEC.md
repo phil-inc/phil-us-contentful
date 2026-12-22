@@ -101,7 +101,7 @@ None. CTAs: `/demo`, `/gtn/`, in-page anchors (`#data`).
 Follow design's existing breakpoints. Key behaviors:
 - Hero hub clamps to small size at `max-width: 900px`, opacity 0.5
 - Journey: under `max-width: 820px`, scroll-pin is disabled (mqMobile check in IO), rail becomes stacked
-- Stat band: 5 cols → wrap → stack
+- Stat band: the shared `OutcomesBanner` goes from 4 columns to 2x2; the head has no bottom margin, so no white gap shows above the banner
 - Pillars: 4 cols → 2 → 1
 - Support connector: hidden on mobile
 - Dashboard: pills wrap, viz scales
