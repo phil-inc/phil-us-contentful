@@ -75,7 +75,7 @@ const Eyebrow = ({ text, light = false }: { text: string; light?: boolean }) => 
 /** Counts a stat up from zero the first time it scrolls into view. */
 const CountUp = ({ stat, delay }: { stat: CompanyStat; delay: number }) => {
   const ref = useRef<HTMLSpanElement>(null);
-  const decimals = Math.max(1, (String(stat.value).split(".")[1] || "").length);
+  const decimals = (String(stat.value).split(".")[1] || "").length;
   const final = String(stat.value);
   const [text, setText] = useState(final);
 
