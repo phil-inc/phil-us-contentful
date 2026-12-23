@@ -795,6 +795,12 @@
     gap: 28px 16px;
   }
 
+  /* A half-width column is too narrow for the stars and the brand on one line. */
+  .page a.trustpilot {
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+
   .team {
     padding-bottom: 64px;
   }
@@ -821,8 +827,13 @@
     max-width: calc((100% - (var(--logo-count) - 1) * 14px) / var(--logo-count));
   }
 
+  /* The headshots are square: show them whole, at a smaller size, instead of a 4:3 crop. */
   .modalPhoto {
-    aspect-ratio: 4 / 3;
+    width: min(100%, 320px);
+    aspect-ratio: 1;
+    min-height: 0;
+    margin: 0 auto;
+    object-fit: contain;
   }
 
   .modalBody {

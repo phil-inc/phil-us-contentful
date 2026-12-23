@@ -60,6 +60,9 @@ const ORBITS = [
   { size: 56, ms: 9000, dir: 1, start: 0, dot: 10, color: "var(--phil-foliage)" },
 ];
 
+// Narrow screens: the team carousel moves on by one member this often.
+const NARROW_STEP_MS = 3000;
+
 const prefersReducedMotion = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -307,18 +310,21 @@ const LeadershipSection = ({ photos }: { photos: Record<string, IGatsbyImageData
   const pos = useRef(0);
 
   // Wide screens: the track drifts left on a loop (a cloned set follows the real one) and pauses on hover.
-  // Narrow screens: no drift; the arrows page through it.
-  // The drift starts when the track first comes into view, so the visitor always sees the first member first.
+  // Narrow screens: the track steps one member at a time and goes back to the start after the last,
+  // so whole members always show; the arrows also page through it, and a touch pauses it.
+  // The motion starts when the track first comes into view, so the visitor always sees the first member first.
   useEffect(() => {
     const el = trackRef.current;
     if (!el || prefersReducedMotion()) return;
     const narrow = window.matchMedia("(max-width: 899px)");
     let raf = 0;
+    let nextStep = 0;
     const io = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
       io.disconnect();
       el.scrollLeft = 0;
       pos.current = 0;
+      nextStep = performance.now() + NARROW_STEP_MS;
       raf = requestAnimationFrame(tick);
     });
     const tick = () => {
@@ -327,7 +333,15 @@ const LeadershipSection = ({ photos }: { photos: Record<string, IGatsbyImageData
       const first = el.firstElementChild as HTMLElement | null;
       const loopW = clone && first ? clone.offsetLeft - first.offsetLeft : 0;
       if (Math.abs(el.scrollLeft - pos.current) > 2) pos.current = el.scrollLeft;
-      if (narrow.matches || document.hidden || el.matches(":hover") || performance.now() < pauseUntil.current) return;
+      if (narrow.matches) {
+        const now = performance.now();
+        if (document.hidden || now < Math.max(nextStep, pauseUntil.current)) return;
+        nextStep = now + NARROW_STEP_MS;
+        if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 2) el.scrollTo({ left: 0, behavior: "smooth" });
+        else page(1);
+        return;
+      }
+      if (document.hidden || el.matches(":hover") || performance.now() < pauseUntil.current) return;
       pos.current += 0.41;
       if (loopW && pos.current >= loopW) pos.current -= loopW;
       el.scrollLeft = pos.current;
@@ -362,7 +376,11 @@ const LeadershipSection = ({ photos }: { photos: Record<string, IGatsbyImageData
           <button type="button" aria-label="Previous team members" className={classes.teamArrow} onClick={() => page(-1)}>
             ←
           </button>
-          <div ref={trackRef} className={classes.teamTrack}>
+          <div
+            ref={trackRef}
+            className={classes.teamTrack}
+            onTouchStart={() => (pauseUntil.current = performance.now() + 2500)}
+          >
             {TEAM.map((m) => (
               <TeamCard key={m.name} name={m.name} role={m.role} photo={photos[m.name]} />
             ))}

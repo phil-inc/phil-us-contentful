@@ -10,7 +10,8 @@
   right: 0;
   top: 0;
   height: 44%;
-  background: linear-gradient(100deg, #046e69 0%, #00827e 45%, #1d9b8a 75%, #4db596 100%);
+  /* A page can set this to match a gradient above the banner. */
+  background: var(--outcomes-band-background, linear-gradient(100deg, #046e69 0%, #00827e 45%, #1d9b8a 75%, #4db596 100%));
 }
 
 .card {
@@ -123,16 +124,42 @@
 }
 
 @media (max-width: $phil-breakpoint-xs) {
-  .grid {
-    grid-template-columns: minmax(0, 1fr);
+  .section {
+    padding: 32px 16px 48px;
   }
 
-  .item,
-  .item:nth-child(4n) {
-    border-right: none;
+  .card {
+    padding: 32px 8px;
+  }
+
+  .grid {
+    row-gap: 32px;
+  }
+
+  .item {
+    padding: 0 8px;
   }
 
   .num {
-    font-size: 56px;
+    font-size: 36px;
+  }
+
+  .plus {
+    font-size: 22px;
+  }
+
+  .label {
+    margin-top: 12px;
+    font-size: 14px;
+    white-space: normal;
+  }
+
+  .sublabel {
+    font-size: 13px;
+  }
+
+  .tagline {
+    font-size: 12px;
+    white-space: normal;
   }
 }
