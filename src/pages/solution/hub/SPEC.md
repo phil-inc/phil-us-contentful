@@ -50,7 +50,7 @@ CSS: a single global `core.css` file scoped under `.scope` — the page root wra
 | # | Name | Behavior |
 |---|---|---|
 | 1 | Hero | Eyebrow, h1 with foliage italic, lead, "Book Demo" CTA. Right side: SVG ring + 4 floating cards (phone, network map, NRx dashboard, AI insights popup). Looping sequence: phone fills → map dots wave → bars pop → AI typewriter. |
-| 2 | Stat band | 5 stats with IO-triggered count-up. Last stat embeds Trustpilot horizontal widget. |
+| 2 | Stat band | "Where Brands Win with PHIL" head on the gradient bar, then the shared `OutcomesBanner` (`src/components/common/OutcomesBanner/`), which owns its stats, count-up and Trustpilot widget. The bar uses the banner band gradient and has no bottom padding, so both read as one section. |
 | 3 | Pillars | 4-card grid. CTA link `href="#"` (placeholder per design). |
 | 4 | Prescription Journey | Pinned section (~480vh track). 7-step rail on right, copy on left, center frame swaps mock per step. IO drives active step on scroll. Rail clicks jump. Skip link → `#data`. Each step's mock auto-plays an internal animation when active. |
 | 5 | Data & Insights | 4 pill tabs above carousel of 4 dashboard cards. Click pill OR card → swap active w/ slide. Each card has table/viz + "PHIL AI Insights" popup that types body text in. Tab 1 (AI Insights) also has typewriter for the answer. |
@@ -101,7 +101,7 @@ None. CTAs: `/demo`, `/gtn/`, in-page anchors (`#data`).
 Follow design's existing breakpoints. Key behaviors:
 - Hero hub clamps to small size at `max-width: 900px`, opacity 0.5
 - Journey: under `max-width: 820px`, scroll-pin is disabled (mqMobile check in IO), rail becomes stacked
-- Stat band: 5 cols → wrap → stack
+- Stat band: the shared `OutcomesBanner` goes from 4 columns to 2x2; the head has no bottom margin, so no white gap shows above the banner; on ≤ `$phil-breakpoint-xs` the head bar and the banner band share one horizontal gradient, so no seam shows
 - Pillars: 4 cols → 2 → 1
 - Support connector: hidden on mobile
 - Dashboard: pills wrap, viz scales
@@ -121,7 +121,7 @@ Script tag added once via `Head` export:
 <script async src="//widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js"></script>
 ```
 
-Two widget mounts (stat band + reviews bar), each with `data-businessunit-id="60e5837e95cb800001e58b14"` and `data-template-id="5406e65db0d04a09e042d5fc"`. Tokens preserved from design. After mount, call `window.Trustpilot?.loadFromElement(ref.current, true)` in `useEffect`.
+The reviews bar mounts a widget with `data-businessunit-id="60e5837e95cb800001e58b14"` and `data-template-id="5406e65db0d04a09e042d5fc"`. The stat band widget lives in the shared `OutcomesBanner`. Tokens preserved from design. After mount, call `window.Trustpilot?.loadFromElement(ref.current, true)` in `useEffect`.
 
 ## Branch & deploy
 

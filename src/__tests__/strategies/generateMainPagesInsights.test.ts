@@ -33,7 +33,7 @@ test("builds no listing pages from the News & Insights page, and still builds th
       { id: "releases", header: "Press Releases", references: [{ id: "release-1" }] },
     ],
   };
-  const leadership: ContentfulNode = { slug: "leadership", id: "leadership-page", title: "Leadership", sections: [] };
+  const unguarded: ContentfulNode = { slug: "unguarded-page", id: "unguarded-page", title: "Unguarded Page", sections: [] };
 
-  expect(await createdPaths([insights, leadership])).toEqual(["leadership"]);
+  expect(await createdPaths([insights, unguarded])).toEqual(["unguarded-page"]);
 });

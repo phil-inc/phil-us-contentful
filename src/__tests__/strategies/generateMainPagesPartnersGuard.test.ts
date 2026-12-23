@@ -24,5 +24,13 @@ const page = (slug: string): ContentfulNode => ({ slug, id: `${slug}-page`, titl
 test("builds nothing from the retired partners page, and still builds the others", async () => {
   const sibling = "partners-in-patient-access-drive-value-for-your-biopharma-clients-with";
 
-  expect(await createdPaths([page("partners"), page(sibling), page("leadership")])).toEqual([sibling, "leadership"]);
+  expect(await createdPaths([page("partners"), page(sibling), page("unguarded-page")])).toEqual([sibling, "unguarded-page"]);
+});
+
+test("builds nothing from the company page, which src/pages/company/ serves", async () => {
+  expect(await createdPaths([page("company"), page("unguarded-page")])).toEqual(["unguarded-page"]);
+});
+
+test("builds nothing from the leadership page, which the static page serves", async () => {
+  expect(await createdPaths([page("leadership"), page("unguarded-page")])).toEqual(["unguarded-page"]);
 });

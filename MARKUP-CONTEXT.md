@@ -62,8 +62,9 @@ This applies to every hub listed below — `/press/`, `/resources/`,
 ### Home — `/`
 Landing page. Hero headline ("The Simple Path to Affordable Medication
 Access") with three audience chips linking to Pharma, Patients, Providers.
-Below: an outcomes stat banner (Patient Starts, Covered Dispenses, Adherence,
-Patient Satisfaction rating) with a Trustpilot widget, a tabbed "Our Solution"
+Below: an outcomes stat banner (Patient Starts, Refill Adherence,
+Gross-to-Net Performance, Patient Satisfaction rating) with a Trustpilot
+widget, a tabbed "Our Solution"
 carousel (Digital Access / PA & Coverage / Dispense Network / Data &
 Insights), a rotating testimonials section (Pharma / Patients / Providers
 quotes), an insights/resources card strip (Pharma DTP Research — marked
@@ -94,14 +95,15 @@ to `/contact/`.
 
 ### Approach & Outcomes — `/approach/`
 Explains PHIL's approach to Access / Affordability / Adherence. Hero with
-three challenge/solution columns, a 7-step interactive "Patient Journey"
+three challenge/solution columns, the shared outcomes banner, a 7-step interactive "Patient Journey"
 walkthrough, a "Our Solutions" section (PHIL Digital Hub's 4 pillars nested
 with PHIL Direct-to-Patient), a Trustpilot + HCP testimonials section, 4
 customer success story cards, an ROI calculator promo banner, and a closing
 CTA.
 
 ### Our Solution — PHIL Digital Hub — `/solution/hub/`
-Deep-dive on the PHIL "Core Hub" product. Hero, a stat band with Trustpilot,
+Deep-dive on the PHIL "Core Hub" product. Hero, a stat band (heading plus
+the shared outcomes banner with Trustpilot),
 a 4-card pillars grid, a 7-step "Prescription Journey" scroll-driven
 walkthrough, a 4-tab "Data & Insights" dashboard showcase, a patient/HCP
 support section with rotating reviews, a video band, an ROI calculator promo
@@ -242,12 +244,30 @@ form. This is the destination for every "Book Demo" button sitewide.
   everyone else (non-target-account emails). Shows a "we'll be in touch" thank
   you message and a demo video to watch while waiting.
 
+### Company (About Us) — `/company/`
+About/company overview page, linked from the "About" group in the main nav
+and from the footer. Hero with company values, an outcomes stat band, a
+leadership team carousel linking to `/leadership/`, a "What We Do" section
+(story, video, compliance badges, Access / Affordability / Adherence cards)
+linking to `/approach/`, testimonials with a Trustpilot widget, a "Life at
+PHIL" careers block linking to `/careers/`, investor logos, and a closing
+CTA to `/demo/`. The Contentful `company` entry no longer renders.
+
 ### Contact Us — `/contact/`
 Contact page with no form — just contact info cards.
 
 - **`/contact/get-in-touch/`** — general contact form (HubSpot embed).
 - **`/contact/hcp-support/`** — HCP-specific support contact form (separate
   HubSpot embed from the general one above).
+
+### Leadership — `/leadership/`
+Leadership team page. A hero with an "Outcomes Our Partners See" stats panel,
+a grid of leader cards (photo, name, title, previous-experience logos,
+LinkedIn link; a bio preview shows on hover), a bio pop-up with
+previous/next navigation, and a closing "Experience An Outcomes-Based
+Partnership" band. Every
+leader, bio, and stat is in `src/pages/leadership/_data.ts`. The old
+Contentful entry still exists but renders nowhere.
 
 ### Consumer Annex — `/annex/`
 Legal page hosting three consumer health-data/privacy annexes (Annex A, B,
@@ -306,10 +326,6 @@ Say the page isn't covered here and ask, rather than guessing.
 
 The Contentful pages are:
 
-- **`/company/`** — About/company overview page, linked from the "About" group
-  in the main nav and from the footer.
-- **`/leadership/`** — Leadership team page (exec bios and photos), same nav
-  group as above.
 - Individual blog posts
 - Individual case study detail pages — the ones linked from
   `/customer-success/`

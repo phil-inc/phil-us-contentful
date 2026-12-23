@@ -38,10 +38,12 @@ src/pages/
 - Heading: "Helping Pharma Brands Grow"
 - 4 stats with count-up animation (IntersectionObserver triggered):
   - 2X+ Patient Starts
-  - 3X+ Covered Dispenses
-  - 3X+ Adherence
-  - 4.9/5.0 Patient Satisfaction
+  - 3X+ Refill Adherence
+  - 3X+ Gross-to-Net Performance
+  - 4.9/5.0 Patient Satisfaction Score
 - Trustpilot widget embed (real, using business unit ID `60e5837e95cb800001e58b14`)
+- Tagline under the widget: "#1-Rated Pharmacy & Medicine Platform in the U.S." It stays on one line above 1100px.
+- Home keeps this page-local layout. The shared `OutcomesBanner` card is used on `/solution/hub/` and `/approach/` only.
 
 ### 3. Solution Carousel (tabbed)
 - Heading + subtitle

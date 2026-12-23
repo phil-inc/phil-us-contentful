@@ -52,9 +52,14 @@ const SolutionCorePage: React.FC = () => {
       initWidgets();
       return;
     }
+    const src = "https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js";
+    const existing = document.querySelector<HTMLScriptElement>(`script[src="${src}"]`);
+    if (existing) {
+      existing.addEventListener("load", initWidgets);
+      return;
+    }
     const script = document.createElement("script");
-    script.src =
-      "https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js";
+    script.src = src;
     script.async = true;
     script.onload = initWidgets;
     document.body.appendChild(script);
