@@ -117,17 +117,23 @@ describe("GenerateMainPages — solution slug guards", () => {
     expect(created).toEqual([]);
   });
 
+  test("skips careers, which src/pages/careers/ serves", async () => {
+    const created = await runStrategy([makeNode("careers", "Careers")]);
+
+    expect(created).toEqual([]);
+  });
+
   test("creates other pages, so the guards are not too wide", async () => {
     const created = await runStrategy([
       makeNode("solution/hub"),
       makeNode("solution/core"),
       makeNode("solution"),
       makeNode("solution/direct"),
-      makeNode("careers", "Careers"),
       makeNode("unguarded-page", "Unguarded Page"),
+      makeNode("another-unguarded-page", "Another Unguarded Page"),
     ]);
 
-    expect(created).toEqual(["careers", "unguarded-page"]);
+    expect(created).toEqual(["unguarded-page", "another-unguarded-page"]);
   });
 
   test("a similar slug is not caught by the guards", async () => {

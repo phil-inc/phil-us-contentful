@@ -20,7 +20,7 @@ Every page on phil.us is edited in **one of a few places**:
 |---|---|
 | **Contentful (CMS)** | Marketing edits it directly, no ticket needed |
 | **Code** (this repo) | Needs a Jira ticket, someone edits code and deploys |
-| **Ashby (careers ATS)** | Job listings themselves are pulled live from Ashby, PHIL's applicant tracking system — not Contentful, not this repo. The Careers page shell/design is Contentful, but adding, editing, or removing an actual job posting happens in Ashby, by whoever manages hiring, not marketing or engineering. |
+| **Ashby (careers ATS)** | Job listings themselves are pulled live from Ashby, PHIL's applicant tracking system — not Contentful, not this repo. The Careers page shell/design is code (`src/pages/careers/`), but adding, editing, or removing an actual job posting happens in Ashby, by whoever manages hiring, not marketing or engineering. |
 
 Those three are the only destinations that exist for this site. A change that
 isn't one of them doesn't have somewhere else to go.
@@ -297,6 +297,12 @@ structurally independent from the rest of the site (own branding/theme) —
 treat annotations here as isolated from the rest of the site's shared
 components.
 
+### Careers — `/careers/`
+"Careers at Phil" heading, the open roles grouped by department, and a tall
+side hero image. The page shell (heading, layout, image, SEO) is code in
+`src/pages/careers/`. The job listings themselves are Ashby — see the
+Careers listings section below.
+
 ### Channel Comparison tool — `/channel-comparision/`
 Multi-step interactive tool/form: user fills in brand economics, gets a
 personalized channel comparison report via email. Includes AICPA SOC 2 and
@@ -320,9 +326,6 @@ Say the page isn't covered here and ask, rather than guessing.
 
 The Contentful pages are:
 
-- **`/careers/`** — the page **shell/design**: headline, layout, and the copy
-  around the job listings. The listings themselves are Ashby — see the section
-  below.
 - Individual blog posts
 - Individual case study detail pages — the ones linked from
   `/customer-success/`
