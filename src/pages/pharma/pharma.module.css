@@ -541,38 +541,6 @@
   margin: 0;
 }
 
-/* Plus combiner */
-.pfCombine {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: -18px 0;
-  z-index: 2;
-  pointer-events: none;
-}
-.pfCombine::before,
-.pfCombine::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: linear-gradient(90deg, transparent 0%, rgba(0,130,126,0.28) 50%, transparent 100%);
-  margin: 0 16px;
-}
-.pfPlus {
-  width: 64px;
-  height: 64px;
-  border-radius: 999px;
-  background: linear-gradient(135deg, #00827E 0%, #00615E 100%);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--phil-pure);
-  box-shadow: 0 14px 32px -10px rgba(0, 75, 72, 0.45), 0 0 0 8px rgba(255,255,255,0.9);
-  flex-shrink: 0;
-}
-.pfPlus svg { width: 26px; height: 26px; }
-
 /* =============================================================
    SECTION 4 — STAKEHOLDERS
    ============================================================= */
@@ -1361,14 +1329,11 @@
 }
 
 @media (max-width: 900px) {
-  .pfVideos { gap: 0; padding: 0; }
+  .pfVideos { padding: 0; }
   .pfVideoCard, .pfVideoCardFlipped { grid-template-columns: 1fr; gap: 22px; padding: 0; }
   .pfVideoCardFlipped .pfVideoThumb { order: 0; }
   .pfVideoCardFlipped .pfVideoBody { order: 0; }
   .pfVideoTitle { font-size: 22px; }
-  .pfCombine { margin: 18px 0; }
-  .pfPlus { width: 56px; height: 56px; box-shadow: 0 12px 28px -10px rgba(0, 75, 72, 0.35), 0 0 0 6px rgba(255,255,255,0.9); }
-  .pfPlus svg { width: 22px; height: 22px; }
 }
 
 @media (max-width: 720px) {

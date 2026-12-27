@@ -12,7 +12,7 @@ Shared `Layout` component (MegaNav + MegaFooter). Content uses `xl-container` fo
 ## Sections (8)
 1. **Hero** — eyebrow, h1 with `<em>` accent, lead paragraph, horizontal stat marquee (6 cards, duplicated for seamless loop)
 2. **Our Partners** — 3 pill-tabs (Supporting Brands / Products & TAs / Outcomes), each shows copy panel. Book Demo + Learn CTAs.
-3. **Our Platform** — Two video cards (PHIL Core + PHIL Direct) with "+" combiner. Thumbnails link to YouTube. Explore text-link CTAs.
+3. **Our Platform** — Two video cards (PHIL Core + PHIL Direct). Thumbnails link to YouTube. Explore text-link CTAs.
 4. **How We Help You (Stakeholders)** — Left rail with 5 tabs (Brand, Access, Trade, Hub, Innovation). Right panel shows icon, title, Problem/Solve columns, Learn More CTA.
 5. **PHIL Support** — 3-card grid: patient quotes (rotating), feature CTA card, provider quotes (rotating). Trustpilot widget strip below.
 6. **FAQ** — Two-column: sticky side-nav (4 categories) + accordion items with scroll-spy.

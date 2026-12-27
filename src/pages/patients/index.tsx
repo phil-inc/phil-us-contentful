@@ -501,7 +501,7 @@ const TestimonialsCarousel = () => {
     <section className={classes.testimonials__section}>
       <div className="xl-container">
         <div className={classes.sectionHead}>
-          <h2>Hear from Happy Patients</h2>
+          <h2>Hear from Satisfied Patients</h2>
         </div>
 
         <div

@@ -333,14 +333,6 @@ const PlatformSection = () => (
           </div>
         </div>
 
-        <div className={classes.pfCombine} aria-hidden="true">
-          <span className={classes.pfPlus}>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round">
-              <path d="M12 5v14" /><path d="M5 12h14" />
-            </svg>
-          </span>
-        </div>
-
         <div className={classes.pfVideoCardFlipped}>
           <VideoThumb
             videoId="8z93MikJiHc"
