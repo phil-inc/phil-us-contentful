@@ -26,7 +26,6 @@ export const HeroSection: React.FC = () => (
 
           <div className="hub-card hub-c1 hub-phone">
             <div className="hub-bezel">
-              <div className="hub-ph-notch"></div>
               <div className="hub-screen">
                 <div className="hub-ph-brand"><span className="hub-ph-logo">PHILRx</span></div>
                 <div className="hub-ph-divider"></div>

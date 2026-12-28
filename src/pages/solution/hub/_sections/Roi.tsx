@@ -13,7 +13,7 @@ export const RoiSection: React.FC = () => (
       </div>
       <div className="calc-preview">
         <div className="calc-card-stack">
-          <div className="calc-mini"><p className="l">New Scripts</p><p className="v">1,240<small>/ mo</small></p></div>
+          <div className="calc-mini"><p className="l">New Scripts</p><p className="v">1,000<small>/ mo</small></p></div>
           <div className="calc-mini"><p className="l">Covered Dispenses</p><p className="v">2x+</p></div>
           <div className="calc-mini"><p className="l">PA Submission</p><p className="v">90%+</p></div>
           <div className="calc-mini"><p className="l">GTN Lift</p><p className="v">3x+</p></div>
