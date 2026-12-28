@@ -92,7 +92,7 @@ export function attachSolutionCoreInteractions(): () => void {
   // ---- Section 4: Prescription Journey — scroll-pinned experience ----
   (function(){
     var steps = [
-      { name: 'Versatile Intake', body: 'Seamless HCP workflow within existing EMRs, telemedicine intake, or prescription transfer requests.' },
+      { name: 'Versatile Pretake', body: 'Seamless HCP workflow within existing EMRs, telemedicine intake, or prescription transfer requests.' },
       { name: 'Fast Enrollment', body: 'Patients enroll in minutes, with real-time insurance and benefit eligibility verification.' },
       { name: 'Flexible Access Paths', body: 'Flexible routing works to align patients with the optimal path based on brand preferences, across coverage, cash, and non-commercial options.' },
       { name: 'Transparent Cost', body: 'Patients receive transparent and affordable pricing through AI-driven copay workflows.' },
