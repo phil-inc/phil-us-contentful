@@ -18,7 +18,7 @@ export const FunnelSection: React.FC = () => (
       </div>
 
       <div className="insights-card">
-        <h3 className="insights-title">Full-Funnel Program Insights</h3>
+        <h3 className="insights-title">Full-Funnel Procurement Insights</h3>
 
         <div className="it-tabs" role="tablist" aria-label="Program insight sections">
           <button type="button" className="it-tab is-active" role="tab" aria-selected="true" data-panel="funnel" id="ittab-funnel">

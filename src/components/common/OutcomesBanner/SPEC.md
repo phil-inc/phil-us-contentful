@@ -5,7 +5,7 @@ Shared component. Replaces the stat band card on `/solution/hub/`, and is added 
 
 ## Content
 Hardcoded in `OutcomesBanner.tsx` (same on every page):
-- 2x+ Patient Starts, 3x+ Refill Adherence, 3x+ Gross-to-Net Performance — each "vs. Traditional Channels"
+- 2x+ Patient Starts, 3.5x+ Refill Adherence, 3x+ Gross-to-Net Performance — each "vs. Traditional Channels"
 - Patient Satisfaction Score from `TRUSTPILOT_SCORE` (`src/constants/trustpilot.ts`), a Trustpilot widget and a tagline
 
 ## Behavior

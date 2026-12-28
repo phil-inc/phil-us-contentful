@@ -6,9 +6,9 @@ import * as classes from "./outcomesBanner.module.css";
 const TRUSTPILOT_SCRIPT = "https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js";
 const COUNT_DURATION_MS = 1800;
 
-const MULTIPLIER_STATS = [
+const MULTIPLIER_STATS: { value: number; decimals?: number; label: string; sublabel: string }[] = [
   { value: 2, label: "Patient Starts", sublabel: "vs. Traditional Channels" },
-  { value: 3, label: "Refill Adherence", sublabel: "vs. Traditional Channels" },
+  { value: 3.5, decimals: 1, label: "Refill Adherence", sublabel: "vs. Traditional Channels" },
   { value: 3, label: "Gross-to-Net Performance", sublabel: "vs. Traditional Channels" },
 ];
 
@@ -92,7 +92,7 @@ const OutcomesBanner: React.FC = () => {
               <div className={classes.num}>
                 <VisuallyHidden>{stat.value}x+</VisuallyHidden>
                 <span className={classes.digits} aria-hidden="true" data-llms-skip="true">
-                  {Math.round(stat.value * t)}
+                  {(stat.value * t).toFixed(stat.decimals ?? 0)}
                 </span>
                 <span aria-hidden="true" data-llms-skip="true">x</span>
                 <span className={classes.plus} aria-hidden="true" data-llms-skip="true">+</span>

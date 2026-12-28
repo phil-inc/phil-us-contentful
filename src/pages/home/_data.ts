@@ -2,7 +2,7 @@ import { TRUSTPILOT_SCORE } from "../../constants/trustpilot";
 
 export const HERO = {
   title: {
-    before: "The ",
+    before: "A ",
     emphasis: "Simple Path",
     after: " to Affordable Medication Access",
   },
@@ -44,7 +44,7 @@ export const OUTCOMES = {
   heading: "Helping Pharma Brands Grow",
   stats: [
     { value: 2, suffix: "X+", label: "Patient Starts", sublabel: "vs. Traditional Channels" },
-    { value: 3, suffix: "X+", label: "Refill Adherence", sublabel: "vs. Traditional Channels" },
+    { value: 3.5, decimals: 1, suffix: "X+", label: "Refill Adherence", sublabel: "vs. Traditional Channels" },
     { value: 3, suffix: "X+", label: "Gross-to-Net Performance", sublabel: "vs. Traditional Channels" },
     { value: TRUSTPILOT_SCORE, decimals: 1, suffix: "/5.0", label: "Patient Satisfaction Score" },
   ],
@@ -80,7 +80,7 @@ export const SOLUTION = {
       body: "Engage patients at every touchpoint with a branded, end-to-end medication access experience. From intake to routing to dispensing, PHIL helps pharma brands build a digital front door that drives patient starts, adherence, and satisfaction.",
       stats: [
         { value: 2, suffix: "x+", label: "Patient Starts" },
-        { value: 3, suffix: "x+", label: "Refill Adherence" },
+        { value: 3.5, decimals: 1, suffix: "x+", label: "Refill Adherence" },
         { value: TRUSTPILOT_SCORE, decimals: 1, suffix: "/5.0", label: "Patient Satisfaction" },
       ],
     },
