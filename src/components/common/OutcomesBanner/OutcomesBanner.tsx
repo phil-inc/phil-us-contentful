@@ -9,7 +9,7 @@ const COUNT_DURATION_MS = 1800;
 const MULTIPLIER_STATS = [
   { value: 2, label: "Patient Starts", sublabel: "vs. Traditional Channels" },
   { value: 3, label: "Refill Adherence", sublabel: "vs. Traditional Channels" },
-  { value: 3, label: "Gross-to-Net Performance", sublabel: "vs. Traditional Channels" },
+  { value: 3.5, label: "Gross-to-Net Performance", sublabel: "vs. Traditional Channels" },
 ];
 
 /**
@@ -92,7 +92,7 @@ const OutcomesBanner: React.FC = () => {
               <div className={classes.num}>
                 <VisuallyHidden>{stat.value}x+</VisuallyHidden>
                 <span className={classes.digits} aria-hidden="true" data-llms-skip="true">
-                  {Math.round(stat.value * t)}
+                  {Number.isInteger(stat.value) ? Math.round(stat.value * t) : (stat.value * t).toFixed(1)}
                 </span>
                 <span aria-hidden="true" data-llms-skip="true">x</span>
                 <span className={classes.plus} aria-hidden="true" data-llms-skip="true">+</span>

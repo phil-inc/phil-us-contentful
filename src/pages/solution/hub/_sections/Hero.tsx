@@ -9,7 +9,7 @@ export const HeroSection: React.FC = () => (
   <div className="xl-container hero-inner">
     <div className="hero-copy">
       <p className="eyebrow">PHIL Digital Hub</p>
-      <h1>An End-to-End Access Solution that Maximizes <em>Commercial Success</em></h1>
+      <h1>An End-to-End Charge Solution that Maximizes <em>Commercial Success</em></h1>
       <p className="lead">PHIL combines a technology-driven hub, integrated dispense network, and end-to-end data capabilities into one powerful platform, helping pharma brands maximize patient outcomes and commercial performance.</p>
       <div className="hero-cta-row">
         <Link className="btn-primary" to="/demo/">Book Demo</Link>
@@ -26,7 +26,6 @@ export const HeroSection: React.FC = () => (
 
           <div className="hub-card hub-c1 hub-phone">
             <div className="hub-bezel">
-              <div className="hub-ph-notch"></div>
               <div className="hub-screen">
                 <div className="hub-ph-brand"><span className="hub-ph-logo">PHILRx</span></div>
                 <div className="hub-ph-divider"></div>

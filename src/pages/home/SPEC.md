@@ -27,7 +27,7 @@ src/pages/
 ## Sections (7 total)
 
 ### 1. Hero (split layout)
-- H1: "The Simple Path to Affordable Medication Access" with SVG underline on "Simple Path"
+- H1: "A Simple Path to Affordable Medication Access" with SVG underline on "Simple Path"
 - Subtitle paragraph
 - 3 audience chips (Pharma → /pharma/, Patients → /patients/, Providers → /providers/)
 - Each chip: tag label, description, CTA arrow link
@@ -39,7 +39,7 @@ src/pages/
 - 4 stats with count-up animation (IntersectionObserver triggered):
   - 2X+ Patient Starts
   - 3X+ Refill Adherence
-  - 3X+ Gross-to-Net Performance
+  - 3.5X+ Gross-to-Net Performance
   - 4.9/5.0 Patient Satisfaction Score
 - Trustpilot widget embed (real, using business unit ID `60e5837e95cb800001e58b14`)
 - Tagline under the widget: "#1-Rated Pharmacy & Medicine Platform in the U.S." It stays on one line above 1100px.

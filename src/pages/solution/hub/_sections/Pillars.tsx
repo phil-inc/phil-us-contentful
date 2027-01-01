@@ -6,7 +6,7 @@ export const PillarsSection: React.FC = () => (
 <section id="pillars" className="band" data-screen-label="03 PHIL Pillars">
   <div className="xl-container">
     <div className="section-head">
-      <h2 className="h2--full">Advance Patient Outcomes and Brand Performance with a Flexible Digital Hub Solution</h2>
+      <h2 className="h2--full">Advance Patient Outcomes and Brand Performance with a Digital Hub Solution</h2>
       <p className="lead lead--wide">Traditional access solutions address only part of the problem. PHIL Digital Hub delivers an end-to-end access platform designed to maximize patient outcomes and optimize gross-to-net performance in retail and specialty-lite. We build flexible access programs that evolve with your brand, bringing together human-first care and AI-driven outcomes into one powerful solution.</p>
     </div>
     <div className="pillar-grid">
